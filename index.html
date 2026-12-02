@@ -9,6 +9,36 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
     <style>
+        /* Draggable Charms */
+.charm-slot {
+    touch-action: pan-y;
+    cursor: grab;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.charm-slot.is-dragging {
+    cursor: grabbing;
+    z-index: 100 !important;
+    opacity: 0.75;
+    transform: scale(1.1) rotate(0deg) !important;
+    filter: brightness(1.2);
+}
+
+.charm-slot.drag-over {
+    outline: 3px dashed #ffec27;
+    outline-offset: 5px;
+}
+
+.charm-card {
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.charm-slot.is-dragging .charm-card {
+    animation: none;
+    pointer-events: none;
+}
         :root {
             --bg-dark: #090d14;
             --panel-bg: rgba(18, 24, 36, 0.88);
@@ -4375,9 +4405,8 @@
                     </div>
                     <div class="charm-back">
                         <div class="px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-[7.5px] font-pixel text-amber-300">${charm.edition && charm.edition !== 'none' ? charm.edition.toUpperCase() : rarity.toUpperCase()}</div>
-                        <div class="flex items-center gap-1.5 w-full">
-                            <button class="move-left-btn pixel-btn flex-1 py-1.5 bg-slate-800 text-white text-[8px]" ${i === 0 ? 'disabled' : ''} title="Move Left">◀</button>
-                            <button class="move-right-btn pixel-btn flex-1 py-1.5 bg-slate-800 text-white text-[8px]" ${i === state.charms.length - 1 ? 'disabled' : ''} title="Move Right">▶</button>
+                        <div class="text-[8px] font-bold text-sky-300 text-center py-2">
+                        ✥ DRAG TO REARRANGE
                         </div>
                         <button class="sell-btn pixel-btn w-full py-2 bg-emerald-500 text-slate-950 text-[8px]">SELL $${sellValue}</button>
                         <div class="text-[8px] font-bold text-slate-300">Click to flip</div>
@@ -4425,6 +4454,69 @@
                     renderCharmsRack();
                 });
 
+                slot.className = 'charm-slot';
+                slot.dataset.charmIndex = i;
+
+slot.addEventListener('pointerdown', (e) => {
+    if (e.button !== 0 || e.target.closest('button')) return;
+
+    window.__rollatroCharmDrag = {
+        slot,
+        index: i,
+        pointerId: e.pointerId,
+        startX: e.clientX,
+        startY: e.clientY,
+        dragging: false
+    };
+});
+
+slot.addEventListener('pointermove', (e) => {
+    const drag = window.__rollatroCharmDrag;
+    if (!drag || drag.slot !== slot) return;
+
+    const distance = Math.hypot(
+        e.clientX - drag.startX,
+        e.clientY - drag.startY
+    );
+
+    if (distance > 7 && !drag.dragging) {
+        drag.dragging = true;
+        slot.classList.add('is-dragging');
+        hideRollatroTooltip();
+    }
+});
+
+slot.addEventListener('pointerup', () => {
+    const drag = window.__rollatroCharmDrag;
+    if (!drag || drag.slot !== slot) return;
+
+    if (!drag.dragging) {
+        window.__rollatroCharmDrag = null;
+        return;
+    }
+
+    const target = document.elementFromPoint(
+        drag.lastX ?? drag.startX,
+        drag.lastY ?? drag.startY
+    )?.closest('.charm-slot');
+
+    if (target && target !== slot) {
+        const from = drag.index;
+        const to = Number(target.dataset.charmIndex);
+
+        if (Number.isInteger(to) && to >= 0 && to < state.charms.length) {
+            const [movedCharm] = state.charms.splice(from, 1);
+            state.charms.splice(to, 0, movedCharm);
+            sfx.click();
+        }
+    }
+
+    window.__rollatroCharmSuppressClick = Date.now() + 250;
+    window.__rollatroCharmDrag = null;
+
+    renderCharmsRack();
+});
+                
                 card.querySelector('.move-right-btn')?.addEventListener('click', (e) => {
                     e.stopPropagation();
                     if (i >= state.charms.length - 1) return;
@@ -4433,6 +4525,26 @@
                     renderCharmsRack();
                 });
 
+                document.addEventListener('pointermove', (e) => {
+    const drag = window.__rollatroCharmDrag;
+    if (!drag || !drag.dragging) return;
+
+    drag.lastX = e.clientX;
+    drag.lastY = e.clientY;
+});
+
+document.addEventListener('pointerup', () => {
+    const drag = window.__rollatroCharmDrag;
+    if (!drag) return;
+
+    if (drag.dragging) {
+        drag.slot.dispatchEvent(new PointerEvent('pointerup', {
+            bubbles: true,
+            pointerId: drag.pointerId
+        }));
+    }
+});
+                
                 card.querySelector('.sell-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
                     hideRollatroTooltip();
