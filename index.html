@@ -39,6 +39,39 @@
     animation: none;
     pointer-events: none;
 }
+
+/* Smooth charm dragging */
+.charm-slot {
+    will-change: transform;
+}
+.charm-slot.is-dragging {
+    opacity: 0.22;
+    filter: saturate(.65);
+}
+.charm-slot.drag-over {
+    outline: 2px dashed #ffec27;
+    outline-offset: 5px;
+    border-radius: 14px;
+}
+.charm-drag-ghost {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 112px;
+    height: 152px;
+    z-index: 9999;
+    pointer-events: none;
+    transform-origin: center center;
+    will-change: transform;
+    filter: drop-shadow(0 18px 20px rgba(0,0,0,.55));
+}
+.charm-drag-ghost .charm-card {
+    animation: none !important;
+    transition: none !important;
+}
+.charm-slot.charm-layout-anim {
+    transition: transform 390ms cubic-bezier(.2,.85,.25,1);
+}
         :root {
             --bg-dark: #090d14;
             --panel-bg: rgba(18, 24, 36, 0.88);
@@ -4357,9 +4390,166 @@
             return '';
         }
 
+
+        // One delegated drag controller for the entire charm rack.
+        // The floating clone follows the pointer with a little inertia,
+        // while the real charms smoothly slide into their new positions.
+        function installCharmDragging() {
+            const rack = document.getElementById('charms-rack');
+            if (!rack || rack.dataset.dragControllerInstalled === 'true') return;
+            rack.dataset.dragControllerInstalled = 'true';
+
+            let drag = null;
+            let ghostFrame = 0;
+
+            const makeGhost = (slot) => {
+                const ghost = slot.cloneNode(true);
+                ghost.classList.remove('is-dragging', 'drag-over');
+                ghost.classList.add('charm-drag-ghost');
+                ghost.style.width = `${slot.getBoundingClientRect().width}px`;
+                ghost.style.height = `${slot.getBoundingClientRect().height}px`;
+                ghost.style.margin = '0';
+                ghost.style.transform = 'none';
+                ghost.style.opacity = '1';
+                ghost.querySelectorAll('button').forEach(button => button.style.pointerEvents = 'none');
+                document.body.appendChild(ghost);
+                return ghost;
+            };
+
+            const animateGhost = () => {
+                if (!drag) return;
+                drag.x += (drag.targetX - drag.x) * 0.34;
+                drag.y += (drag.targetY - drag.y) * 0.34;
+                const tilt = Math.max(-7, Math.min(7, (drag.targetX - drag.startX) * 0.035));
+                drag.ghost.style.transform =
+                    `translate3d(${drag.x - drag.width / 2}px, ${drag.y - drag.height / 2}px, 0) rotate(${tilt}deg) scale(1.06)`;
+                ghostFrame = requestAnimationFrame(animateGhost);
+            };
+
+            const clearDragVisuals = () => {
+                if (!drag) return;
+                cancelAnimationFrame(ghostFrame);
+                drag.slot.classList.remove('is-dragging');
+                rack.querySelectorAll('.charm-slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+                drag.ghost?.remove();
+            };
+
+            rack.addEventListener('pointerdown', (e) => {
+                const slot = e.target.closest('.charm-slot');
+                if (!slot || !rack.contains(slot) || e.button !== 0 || e.target.closest('button')) return;
+                if (e.target.closest('.sell-btn')) return;
+
+                const rect = slot.getBoundingClientRect();
+                drag = {
+                    slot,
+                    pointerId: e.pointerId,
+                    from: Number(slot.dataset.charmIndex),
+                    startX: e.clientX,
+                    startY: e.clientY,
+                    targetX: e.clientX,
+                    targetY: e.clientY,
+                    x: e.clientX,
+                    y: e.clientY,
+                    width: rect.width,
+                    height: rect.height,
+                    dragging: false,
+                    ghost: null
+                };
+            });
+
+            window.addEventListener('pointermove', (e) => {
+                if (!drag || e.pointerId !== drag.pointerId) return;
+                drag.targetX = e.clientX;
+                drag.targetY = e.clientY;
+
+                const distance = Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY);
+                if (!drag.dragging && distance > 7) {
+                    drag.dragging = true;
+                    drag.slot.classList.add('is-dragging');
+                    drag.ghost = makeGhost(drag.slot);
+                    hideRollatroTooltip();
+                    cancelAnimationFrame(ghostFrame);
+                    ghostFrame = requestAnimationFrame(animateGhost);
+                }
+
+                if (!drag.dragging) return;
+
+                const underPointer = document.elementFromPoint(e.clientX, e.clientY);
+                const target = underPointer?.closest('.charm-slot');
+                rack.querySelectorAll('.charm-slot.drag-over').forEach(el => {
+                    if (el !== target) el.classList.remove('drag-over');
+                });
+                if (target && target !== drag.slot && rack.contains(target)) {
+                    target.classList.add('drag-over');
+                }
+                e.preventDefault();
+            }, { passive: false });
+
+            const finishDrag = (e) => {
+                if (!drag || (e && e.pointerId !== drag.pointerId)) return;
+                const active = drag;
+                drag = null;
+
+                if (!active.dragging) return;
+
+                const underPointer = document.elementFromPoint(active.targetX, active.targetY);
+                const target = underPointer?.closest('.charm-slot');
+                const to = target && rack.contains(target) ? Number(target.dataset.charmIndex) : -1;
+
+                clearDragVisualsFor(active);
+
+                if (Number.isInteger(to) && to >= 0 && to < state.charms.length && to !== active.from) {
+                    const before = [...rack.querySelectorAll('.charm-slot')].map(el => ({
+                        id: el.dataset.charmId,
+                        rect: el.getBoundingClientRect()
+                    }));
+                    const [moved] = state.charms.splice(active.from, 1);
+                    state.charms.splice(to, 0, moved);
+                    sfx.click();
+                    renderCharmsRack();
+
+                    const newSlots = [...rack.querySelectorAll('.charm-slot')];
+                    newSlots.forEach(slot => {
+                        const old = before.find(item => item.id === slot.dataset.charmId);
+                        if (!old) return;
+                        const next = slot.getBoundingClientRect();
+                        const dx = old.rect.left - next.left;
+                        const dy = old.rect.top - next.top;
+                        if (!dx && !dy) return;
+                        slot.classList.add('charm-layout-anim');
+                        slot.style.transition = 'none';
+                        slot.style.transform = `translate(${dx}px, ${dy}px)`;
+                        slot.getBoundingClientRect();
+                        slot.style.transition = '';
+                        slot.style.transform = '';
+                        slot.animate([
+                            { transform: `translate(${dx}px, ${dy}px)` },
+                            { transform: 'translate(0, 0)' }
+                        ], {
+                            duration: 390,
+                            easing: 'cubic-bezier(.2,.85,.25,1)'
+                        }).onfinish = () => slot.classList.remove('charm-layout-anim');
+                    });
+                }
+
+                window.__rollatroCharmSuppressClick = Date.now() + 350;
+            };
+
+            function clearDragVisualsFor(active) {
+                cancelAnimationFrame(ghostFrame);
+                active.slot.classList.remove('is-dragging');
+                rack.querySelectorAll('.charm-slot.drag-over').forEach(el => el.classList.remove('drag-over'));
+                active.ghost?.remove();
+            }
+
+            window.addEventListener('pointerup', finishDrag);
+            window.addEventListener('pointercancel', finishDrag);
+        }
+
         function renderCharmsRack() {
             const rack = document.getElementById('charms-rack');
             rack.innerHTML = '';
+            installCharmDragging();
 
             if (state.charms.length === 0) {
                 rack.innerHTML = `<div class="text-xs text-slate-400 italic py-8 px-4">No Charms equipped yet — visit the Shop after clearing a Blind!</div>`;
@@ -4429,6 +4619,11 @@
                 });
 
                 card.addEventListener('click', (e) => {
+                    if (Date.now() < (window.__rollatroCharmSuppressClick || 0)) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        return;
+                    }
                     if (e.target.closest('button')) return;
                     state.flippedCharms[charm.id] = !state.flippedCharms[charm.id];
                     sfx.click();
@@ -4457,93 +4652,8 @@
                 slot.className = 'charm-slot';
                 slot.dataset.charmIndex = i;
 
-slot.addEventListener('pointerdown', (e) => {
-    if (e.button !== 0 || e.target.closest('button')) return;
-
-    window.__rollatroCharmDrag = {
-        slot,
-        index: i,
-        pointerId: e.pointerId,
-        startX: e.clientX,
-        startY: e.clientY,
-        dragging: false
-    };
-});
-
-slot.addEventListener('pointermove', (e) => {
-    const drag = window.__rollatroCharmDrag;
-    if (!drag || drag.slot !== slot) return;
-
-    const distance = Math.hypot(
-        e.clientX - drag.startX,
-        e.clientY - drag.startY
-    );
-
-    if (distance > 7 && !drag.dragging) {
-        drag.dragging = true;
-        slot.classList.add('is-dragging');
-        hideRollatroTooltip();
-    }
-});
-
-slot.addEventListener('pointerup', () => {
-    const drag = window.__rollatroCharmDrag;
-    if (!drag || drag.slot !== slot) return;
-
-    if (!drag.dragging) {
-        window.__rollatroCharmDrag = null;
-        return;
-    }
-
-    const target = document.elementFromPoint(
-        drag.lastX ?? drag.startX,
-        drag.lastY ?? drag.startY
-    )?.closest('.charm-slot');
-
-    if (target && target !== slot) {
-        const from = drag.index;
-        const to = Number(target.dataset.charmIndex);
-
-        if (Number.isInteger(to) && to >= 0 && to < state.charms.length) {
-            const [movedCharm] = state.charms.splice(from, 1);
-            state.charms.splice(to, 0, movedCharm);
-            sfx.click();
-        }
-    }
-
-    window.__rollatroCharmSuppressClick = Date.now() + 250;
-    window.__rollatroCharmDrag = null;
-
-    renderCharmsRack();
-});
-                
-                card.querySelector('.move-right-btn')?.addEventListener('click', (e) => {
-                    e.stopPropagation();
-                    if (i >= state.charms.length - 1) return;
-                    [state.charms[i + 1], state.charms[i]] = [state.charms[i], state.charms[i + 1]];
-                    sfx.click();
-                    renderCharmsRack();
-                });
-
-                document.addEventListener('pointermove', (e) => {
-    const drag = window.__rollatroCharmDrag;
-    if (!drag || !drag.dragging) return;
-
-    drag.lastX = e.clientX;
-    drag.lastY = e.clientY;
-});
-
-document.addEventListener('pointerup', () => {
-    const drag = window.__rollatroCharmDrag;
-    if (!drag) return;
-
-    if (drag.dragging) {
-        drag.slot.dispatchEvent(new PointerEvent('pointerup', {
-            bubbles: true,
-            pointerId: drag.pointerId
-        }));
-    }
-});
+slot.dataset.charmIndex = i;
+                slot.dataset.charmId = charm.id;
                 
                 card.querySelector('.sell-btn').addEventListener('click', (e) => {
                     e.stopPropagation();
@@ -4563,6 +4673,8 @@ document.addEventListener('pointerup', () => {
                 slot.appendChild(card);
                 rack.appendChild(slot);
             });
+
+            installCharmDragging();
         }
 
         function renderDiceTray(rollingIndices = []) {
