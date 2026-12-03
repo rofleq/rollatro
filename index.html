@@ -4,11 +4,21 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ROLLATRO — 16-Bit Dice-Building Roguelike</title>
+    <!-- M6X11 by Daniel Linssen — free to use with attribution: https://managore.itch.io/m6x11 -->
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700;800&family=Press+Start+2P&display=swap" rel="stylesheet">
+
     <style>
+        @font-face {
+            font-family: 'M6X11';
+            src: url('https://raw.githubusercontent.com/blinry/wurst-day-ever/master/m6x11.ttf') format('truetype');
+            font-style: normal;
+            font-weight: 100 900;
+            font-display: swap;
+        }
+        /* M6X11 by Daniel Linssen is the game's single UI font. */
+        html, body, body *, body *::before, body *::after {
+            font-family: 'M6X11', monospace !important;
+        }
         /* Smooth charm dragging */
         .charm-slot {
             touch-action: pan-y;
@@ -75,19 +85,19 @@
             margin: 0;
             background-color: var(--bg-dark);
             color: #f8fafc;
-            font-family: 'Inter', sans-serif;
+            font-family: 'M6X11', monospace;
             overflow-x: hidden;
             min-height: 100vh;
         }
 
         .font-pixel-title {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             line-height: 1.3;
             text-shadow: 0 5px 0 #070a10, -2px 0 0 #070a10, 2px 0 0 #070a10, 0 -2px 0 #070a10;
         }
 
         .font-pixel {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             text-shadow: 0 2px 0 #070a10;
         }
 
@@ -350,7 +360,7 @@
         }
 
         .pixel-btn {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             border: 3px solid #070a10;
             border-radius: 15px;
             box-shadow: 0 7px 0 #070a10, inset 0 3px 0 rgba(255, 255, 255, 0.48), inset 0 -4px 0 rgba(0, 0, 0, 0.3);
@@ -641,7 +651,7 @@
         }
 
         .poly-num-val {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             font-size: 16px;
             line-height: 1;
             text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
@@ -651,7 +661,7 @@
             .poly-num-val { font-size: 19px; }
         }
         .poly-sides-tag {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             font-size: 7px;
             opacity: 0.85;
             margin-top: 3px;
@@ -793,7 +803,7 @@
             transform: rotateY(180deg);
         }
         .charm-rarity-tag {
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             font-size: 6.5px;
             padding: 2px 6px;
             border-radius: 5px;
@@ -966,7 +976,7 @@
             position: fixed;
             z-index: 70;
             pointer-events: none;
-            font-family: 'Press Start 2P', monospace;
+            font-family: 'M6X11', monospace;
             font-size: 13px;
             text-shadow: 0 3px 0 #070a10, -2px 0 0 #070a10, 2px 0 0 #070a10, 0 -2px 0 #070a10;
             animation: calloutBouncePop 1s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
@@ -1020,18 +1030,337 @@
     </div>
 
     <style>
-        .mode-select-grid { perspective: 1100px; }
-        .mode-choice { --mode-accent:#fbbf24; position:relative; isolation:isolate; overflow:hidden; min-height:285px; padding:20px; border:1px solid color-mix(in srgb,var(--mode-accent) 48%,#334155); border-radius:18px; background:radial-gradient(ellipse at 85% 0%,color-mix(in srgb,var(--mode-accent) 17%,transparent),transparent 55%),linear-gradient(145deg,#172033 0%,#090f1d 72%); box-shadow:0 12px 28px #0008,inset 0 1px #ffffff14; display:flex; flex-direction:column; gap:9px; transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease,filter .2s ease; }
-        .mode-choice::before { content:""; position:absolute; z-index:-1; inset:0; opacity:.14; background:repeating-linear-gradient(135deg,transparent 0 14px,color-mix(in srgb,var(--mode-accent) 22%,transparent) 15px 16px); mask-image:linear-gradient(135deg,#000,transparent 75%); }
-        .mode-choice:hover { transform:translateY(-5px); filter:brightness(1.12); box-shadow:0 18px 34px #000a,0 0 22px color-mix(in srgb,var(--mode-accent) 16%,transparent); }
-        .mode-choice.is-selected { border:2px solid var(--mode-accent); box-shadow:0 0 0 3px color-mix(in srgb,var(--mode-accent) 20%,transparent),0 18px 38px #000b,0 0 28px color-mix(in srgb,var(--mode-accent) 24%,transparent); transform:translateY(-3px); }
-        .mode-classic{--mode-accent:#fbbf24}.mode-debuffs{--mode-accent:#c084fc}.mode-endless{--mode-accent:#34d399}.mode-highstakes{--mode-accent:#fb7185}.mode-chaos{--mode-accent:#38bdf8}
-        .mode-card-top{display:flex;align-items:center;justify-content:space-between}.mode-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:14px;background:color-mix(in srgb,var(--mode-accent) 15%,#080d18);border:1px solid color-mix(in srgb,var(--mode-accent) 48%,transparent);font-size:25px;box-shadow:inset 0 1px #fff2}
-        .mode-select-badge{font-family:inherit;font-size:8px;letter-spacing:.12em;padding:6px 9px;border-radius:999px;color:#cbd5e1;background:#0b1220;border:1px solid #475569}.mode-choice.is-selected .mode-select-badge{color:#08111c;background:var(--mode-accent);border-color:var(--mode-accent);font-weight:900}
-        .mode-card-kicker{font-size:8px;letter-spacing:.2em;color:var(--mode-accent);font-weight:900;margin-top:5px}.mode-card-title{font-family:inherit;font-size:clamp(14px,1.5vw,18px);font-weight:1000;letter-spacing:.04em;color:#f8fafc;text-shadow:0 2px #0008}.mode-choice p{font-size:12px;line-height:1.6;color:#cbd5e1;min-height:57px}
-        .mode-card-features{display:grid;gap:6px;margin-top:auto;padding:11px 12px;border-radius:11px;background:#050a14a8;border:1px solid #ffffff12;color:#dbeafe;font-size:10px}.mode-card-features span::first-letter{color:var(--mode-accent)}
-        .mode-card-footer{display:flex;justify-content:space-between;align-items:center;color:#64748b;font-size:8px;letter-spacing:.13em;font-weight:800;padding-top:5px}
-        @media(max-width:639px){.mode-choice{min-height:255px;padding:16px}.mode-choice p{min-height:0}}
+        /* Compact, old-school dice-table mode picker. */
+        #mode-select-screen {
+            background: radial-gradient(ellipse at 50% 42%, rgba(29,83,66,.28), transparent 58%), linear-gradient(180deg,rgba(5,10,14,.24),rgba(3,7,10,.72));
+        }
+        #mode-select-screen .title-stage { max-width:1120px; gap:.8rem; }
+        #mode-select-screen .title-dock-panel {
+            max-width:920px; padding:10px; border:3px solid #6b5940; border-radius:9px;
+            background:linear-gradient(180deg,#28251d 0%,#141712 100%);
+            box-shadow:0 7px 0 #070a10,inset 0 2px 0 #ffffff18;
+        }
+        #mode-select-screen h2 { font-size:clamp(25px,4vw,38px); letter-spacing:.08em; text-shadow:0 4px 0 #070a10,2px 0 #070a10,-2px 0 #070a10; }
+        .mode-select-grid { perspective:900px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:920px; }
+        .mode-choice {
+            --mode-accent:#ffec27; position:relative; isolation:isolate; overflow:hidden; min-width:0; min-height:174px;
+            padding:12px 13px 10px; border:3px solid #070a10; border-radius:8px;
+            background:linear-gradient(135deg,color-mix(in srgb,var(--mode-accent) 13%,#263044),#101722 62%,#0b111a);
+            box-shadow:0 5px 0 #070a10,inset 0 2px 0 #ffffff20;
+            display:flex; flex-direction:column; gap:5px; text-align:left; color:#fff1d0;
+            transition:transform .13s ease,border-color .13s ease,filter .13s ease,box-shadow .13s ease; cursor:pointer;
+        }
+        .mode-choice::before { content:""; position:absolute; z-index:-1; inset:5px; border:1px solid color-mix(in srgb,var(--mode-accent) 34%,transparent); border-radius:3px; pointer-events:none; }
+        .mode-choice::after { content:""; position:absolute; z-index:-1; width:100px; height:100px; right:-42px; bottom:-48px; border:9px solid color-mix(in srgb,var(--mode-accent) 10%,transparent); transform:rotate(35deg); pointer-events:none; }
+        .mode-choice:hover { transform:translateY(-3px); filter:brightness(1.12); box-shadow:0 8px 0 #070a10,0 0 14px color-mix(in srgb,var(--mode-accent) 18%,transparent); }
+        .mode-choice:active { transform:translateY(2px); box-shadow:0 2px 0 #070a10; }
+        .mode-choice.is-selected { border-color:var(--mode-accent); box-shadow:0 5px 0 #070a10,0 0 0 2px #070a10,0 0 0 4px color-mix(in srgb,var(--mode-accent) 65%,transparent),0 0 18px color-mix(in srgb,var(--mode-accent) 28%,transparent); transform:translateY(-2px); }
+        .mode-classic{--mode-accent:#ffec27}.mode-debuffs{--mode-accent:#c084fc}.mode-endless{--mode-accent:#34d399}.mode-highstakes{--mode-accent:#fb7185}.mode-chaos{--mode-accent:#38bdf8}
+        .mode-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
+        .mode-icon{width:34px;height:34px;display:grid;place-items:center;border:2px solid #070a10;border-radius:6px;background:color-mix(in srgb,var(--mode-accent) 22%,#151b24);box-shadow:0 3px 0 #070a10,inset 0 1px 0 #ffffff55;font-size:21px}
+        .mode-select-badge{font-size:10px;letter-spacing:.08em;padding:3px 6px;border-radius:3px;color:#c6c8c9;background:#080d12;border:1px solid #53606b}
+        .mode-choice.is-selected .mode-select-badge{color:#10140f;background:var(--mode-accent);border-color:var(--mode-accent)}
+        .mode-card-kicker{font-size:10px;letter-spacing:.11em;color:var(--mode-accent);margin-top:3px}
+        .mode-card-title{font-size:clamp(17px,1.8vw,22px);line-height:1.05;letter-spacing:.035em;color:#fff4d6;text-shadow:0 2px #070a10}
+        .mode-choice p{margin:1px 0 0;font-size:14px;line-height:1.25;color:#d4d5cb;min-height:34px}
+        .mode-card-features{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:auto;padding-top:6px;border-top:1px dashed #ffffff28;color:#bfc8c3;font-size:11px;line-height:1.2}
+        .mode-card-features span::first-letter{color:var(--mode-accent)}
+        .mode-card-footer{display:flex;justify-content:space-between;gap:6px;color:#87928b;font-size:9px;letter-spacing:.08em;padding-top:3px}
+        #btn-mode-launch,#btn-mode-back{border-radius:7px}
+        @media(max-width:760px){
+            #mode-select-screen{justify-content:flex-start}
+            #mode-select-screen .title-stage{margin:auto 0}
+            .mode-select-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+            .mode-choice{min-height:158px;padding:10px}
+            .mode-choice p{min-height:0}
+        }
+        @media(max-width:430px){.mode-select-grid{grid-template-columns:1fr}.mode-choice{min-height:135px}}
+        /* Readability + a more hand-made arcade menu treatment. */
+        #mode-select-screen h2 { font-size:clamp(30px,4.2vw,44px); letter-spacing:.035em; text-shadow:2px 3px 0 #090d0c; }
+        #mode-select-screen .title-stage { gap:1rem; }
+        #mode-select-screen .title-stage > .text-center > div:first-child {
+            border:0; border-radius:0; background:transparent; box-shadow:none;
+            padding:0; margin-bottom:5px; color:#d6c69a; font-size:13px; letter-spacing:.08em;
+        }
+        #mode-select-screen .title-dock-panel {
+            background:#171a16; border:3px solid #766347; border-radius:3px;
+            box-shadow:4px 5px 0 #070907; padding:12px;
+        }
+        .mode-select-grid { gap:10px; }
+        .mode-choice {
+            min-height:190px; padding:13px 14px 11px; gap:6px;
+            border:2px solid #5b594c; border-radius:3px;
+            background:#20231e; box-shadow:3px 4px 0 #080a08;
+            color:#f1e8cf;
+        }
+        .mode-choice::before, .mode-choice::after { display:none; }
+        .mode-choice:hover { transform:translateY(-2px); filter:brightness(1.08); box-shadow:3px 6px 0 #080a08; }
+        .mode-choice.is-selected {
+            border-color:var(--mode-accent);
+            box-shadow:3px 4px 0 #080a08, inset 5px 0 0 var(--mode-accent);
+            transform:none; background:#292b22;
+        }
+        .mode-icon {
+            width:38px; height:38px; border:1px solid #77705d; border-radius:2px;
+            background:#151813; box-shadow:2px 2px 0 #080a08; font-size:23px;
+        }
+        .mode-select-badge { font-size:12px; letter-spacing:.035em; padding:4px 7px; border-radius:2px; }
+        .mode-card-kicker { font-size:12px; letter-spacing:.04em; color:#b8ad91; }
+        .mode-card-title { font-size:clamp(21px,2vw,27px); line-height:1.12; letter-spacing:.01em; text-shadow:1px 2px #090b08; }
+        .mode-choice p { margin:2px 0 0; font-size:16px; line-height:1.28; min-height:42px; color:#e0dccd; }
+        .mode-card-features { gap:4px 10px; padding-top:7px; font-size:13px; line-height:1.3; color:#c8c5b6; border-top:1px solid #4b4b40; }
+        .mode-card-footer { font-size:11px; letter-spacing:.035em; color:#a8a18d; }
+        #btn-mode-launch { font-size:16px !important; }
+        #btn-mode-back { font-size:14px !important; }
+        @media(max-width:760px) {
+            .mode-choice { min-height:176px; }
+            .mode-choice p { font-size:15px; min-height:0; }
+            .mode-card-features { font-size:12px; }
+        }
+        @media(max-width:430px) {
+            .mode-choice { min-height:160px; }
+            .mode-card-title { font-size:23px; }
+        }
+        /* Five-up mode row: simple, compact, and closer to a classic game menu. */
+        #mode-select-screen .title-stage { width:min(1240px,96vw); max-width:1240px; gap:15px; }
+        #mode-select-screen .title-dock-panel { width:100%; max-width:1240px; }
+        .mode-select-grid {
+            width:100%; max-width:1240px;
+            display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:8px;
+            perspective:none;
+        }
+        .mode-choice {
+            min-height:285px; padding:10px 9px 9px; gap:8px;
+            border:2px solid #55564a; border-radius:2px;
+            background:#191d19; box-shadow:2px 3px 0 #070907;
+            color:#eee8d5; transition:background .12s,border-color .12s,transform .12s;
+        }
+        .mode-choice::before,.mode-choice::after { display:none; }
+        .mode-choice:hover { transform:translateY(-2px); filter:none; background:#222720; box-shadow:2px 5px 0 #070907; }
+        .mode-choice:active { transform:translateY(1px); box-shadow:1px 1px 0 #070907; }
+        .mode-choice.is-selected {
+            border-color:#d5bd75; border-bottom:4px solid #d5bd75;
+            box-shadow:2px 3px 0 #070907; transform:none; background:#25291f;
+        }
+        .mode-classic,.mode-debuffs,.mode-endless,.mode-highstakes,.mode-chaos { --mode-accent:#d5bd75; }
+        .mode-card-top { align-items:center; }
+        .mode-icon {
+            width:30px;height:27px;display:grid;place-items:center;
+            border:1px solid #656451;border-radius:1px;background:#101510;
+            box-shadow:none;color:#d5bd75;font-size:15px;letter-spacing:.04em;
+        }
+        .mode-select-badge { font-size:10px;letter-spacing:0;padding:3px 5px;border-radius:1px;color:#b9b6a8;background:#101510;border:1px solid #45483e; }
+        .mode-choice.is-selected .mode-select-badge { color:#171910;background:#d5bd75;border-color:#d5bd75; }
+        .mode-card-kicker { margin-top:3px;font-size:11px;letter-spacing:.06em;color:#aaa48e; }
+        .mode-card-title { font-size:clamp(16px,1.35vw,20px);line-height:1.15;letter-spacing:0;color:#f3ecd8;text-shadow:none;overflow-wrap:anywhere; }
+        .mode-choice p { margin:0;font-size:14px;line-height:1.3;min-height:72px;color:#d0cdbf; }
+        .mode-card-features { display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid #41443a;color:#c0beaf;font-size:12px;line-height:1.25; }
+        .mode-card-footer { display:none; }
+        #btn-mode-launch,#btn-mode-back { border-radius:2px; }
+        @media(max-width:900px) {
+            .mode-select-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+            .mode-choice { min-height:245px; }
+            .mode-choice p { min-height:58px; }
+        }
+        @media(max-width:620px) {
+            .mode-select-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+            .mode-choice { min-height:220px; }
+            .mode-choice p { min-height:0; }
+        }
+        @media(max-width:390px) { .mode-select-grid { grid-template-columns:1fr; } .mode-choice { min-height:0; } }
+        .endless-variants-wrap { width:100%; max-width:1240px; margin-top:2px; }
+        .endless-variants-heading { display:flex; align-items:center; gap:9px; margin:0 0 7px; color:#bdb69f; font-size:12px; letter-spacing:.12em; font-weight:700; }
+        .endless-heading-symbol { color:#d5bd75; font-size:20px; line-height:1; }
+        .endless-heading-line { height:1px; flex:1; background:#45483e; }
+        .endless-variants-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
+        .mode-choice.endless-variant { min-height:188px; padding:9px; border-color:#4d5145; background:#151a16; }
+        .mode-choice.endless-variant .mode-icon { width:auto; min-width:34px; padding:0 4px; font-size:15px; color:#d5bd75; }
+        .mode-choice.endless-variant p { min-height:48px; font-size:13px; }
+        .mode-choice.endless-variant .mode-card-features { font-size:11px; gap:3px; }
+        .mode-choice.endless-variant.is-selected { border-color:#d5bd75; border-bottom:4px solid #d5bd75; background:#25291f; }
+        @media(max-width:620px) { .endless-variants-grid { grid-template-columns:1fr; } .mode-choice.endless-variant { min-height:0; } .mode-choice.endless-variant p { min-height:0; } }
+        /* Endless sub-rulesets stay tucked away until Endless is chosen. */
+        .endless-variants-wrap { display:none; }
+        #mode-select-screen.show-endless-variants .endless-variants-wrap { display:block; }
+        /* Oversized centered symbols + an inset dashed arcade-card border. */
+        .mode-choice { position:relative; isolation:isolate; overflow:hidden; }
+        .mode-choice::before {
+            content:attr(data-symbol); position:absolute; z-index:0;
+            inset:0; display:flex; align-items:center; justify-content:center;
+            color:#d5bd75; opacity:.13;
+            font-size:clamp(112px,14vw,210px); line-height:.9;
+            font-family:'M6X11',monospace; font-weight:900; letter-spacing:-.09em;
+            pointer-events:none; white-space:nowrap; text-align:center;
+        }
+        .mode-choice.endless-variant::before {
+            font-size:clamp(82px,10vw,150px); opacity:.14;
+        }
+        .mode-choice::after {
+            content:""; position:absolute; z-index:0; inset:8px;
+            border:2px dashed rgba(213,189,117,.48); border-radius:1px;
+            pointer-events:none;
+        }
+        .mode-choice > * { position:relative; z-index:1; }
+        .mode-choice .mode-icon { z-index:2; }
+
+        /* Balatro-inspired table look: saturated suit-like colors, felt, and chunky cards. */
+        #mode-select-screen {
+            background:
+                radial-gradient(ellipse at 50% 15%, rgba(69,151,105,.28), transparent 55%),
+                radial-gradient(ellipse at 50% 100%, rgba(5,17,13,.9), transparent 65%),
+                repeating-linear-gradient(135deg, rgba(255,255,255,.018) 0 2px, transparent 2px 7px),
+                #102c24;
+        }
+        #mode-select-screen .title-dock-panel {
+            background:linear-gradient(180deg,#1d4939,#102b23);
+            border:3px solid #071710; border-radius:12px;
+            box-shadow:0 5px 0 #06130e, inset 0 2px 0 rgba(255,255,255,.12);
+        }
+        #mode-select-screen h2 {
+            color:#ffe48a; text-shadow:0 3px 0 #6b3b20, 0 5px 0 #07130e;
+            letter-spacing:.045em;
+        }
+        #mode-select-screen .title-stage > .text-center > div:first-child {
+            color:#ffe8a0; background:#153b2e; border:2px solid #071710;
+            border-radius:999px; padding:6px 13px; box-shadow:0 3px 0 #06130e;
+        }
+        .mode-select-grid { gap:10px; }
+        .mode-choice {
+            border:3px solid #090f0d; border-radius:11px;
+            background:linear-gradient(155deg, color-mix(in srgb,var(--mode-accent) 88%,white 12%) 0%, color-mix(in srgb,var(--mode-accent) 68%,#101b19) 42%, #17231e 100%);
+            box-shadow:0 5px 0 #050a08, inset 0 2px 0 rgba(255,255,255,.34), inset 0 -3px 0 rgba(0,0,0,.22);
+            color:#fff8df;
+        }
+        .mode-classic { --mode-accent:#e6b94f; }
+        .mode-debuffs { --mode-accent:#c36bce; }
+        .mode-endless { --mode-accent:#39bd83; }
+        .mode-highstakes { --mode-accent:#e45b62; }
+        .mode-chaos { --mode-accent:#55a9e8; }
+        .mode-choice::before {
+            color:#fff4d1; opacity:.20;
+            text-shadow:3px 4px 0 rgba(0,0,0,.25);
+            filter:drop-shadow(0 2px 0 rgba(0,0,0,.18));
+        }
+        .mode-choice::after {
+            inset:8px; border:2px dashed rgba(255,245,205,.56);
+            border-radius:7px;
+        }
+        .mode-choice:hover {
+            transform:translateY(-4px) rotate(-.5deg);
+            filter:brightness(1.08);
+            background:linear-gradient(155deg, color-mix(in srgb,var(--mode-accent) 96%,white 4%), color-mix(in srgb,var(--mode-accent) 76%,#17231e) 55%, #17231e);
+            box-shadow:0 8px 0 #050a08, inset 0 2px 0 rgba(255,255,255,.4);
+        }
+        .mode-choice:active { transform:translateY(1px); }
+        .mode-choice.is-selected {
+            border-color:#ffe28a; border-bottom:5px solid #ffe28a;
+            background:linear-gradient(155deg, color-mix(in srgb,var(--mode-accent) 95%,white 5%), color-mix(in srgb,var(--mode-accent) 72%,#17231e) 58%, #17231e);
+            box-shadow:0 5px 0 #050a08, 0 0 0 2px #ffe28a, inset 0 2px 0 rgba(255,255,255,.42);
+        }
+        .mode-icon {
+            color:#fff8df; background:rgba(8,20,15,.55);
+            border:2px solid rgba(255,245,205,.62); border-radius:7px;
+            box-shadow:0 2px 0 rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.18);
+        }
+        .mode-select-badge {
+            color:#fff4d1; background:#17271f; border:2px solid rgba(255,245,205,.55);
+            border-radius:4px; box-shadow:0 2px 0 rgba(0,0,0,.28);
+        }
+        .mode-choice.is-selected .mode-select-badge {
+            color:#32220c; background:#ffe28a; border-color:#ffe28a;
+        }
+        .mode-card-kicker { color:#fff0b9; text-shadow:0 1px 2px rgba(0,0,0,.55); }
+        .mode-card-title {
+            color:#fff9e7; text-shadow:0 2px 0 rgba(0,0,0,.42), 1px 0 rgba(0,0,0,.25);
+        }
+        .mode-choice p { color:#fff8e8; text-shadow:0 1px 2px rgba(0,0,0,.5); }
+        .mode-card-features {
+            color:#fff2d4; border-top:1px dashed rgba(255,245,205,.5);
+            text-shadow:0 1px 1px rgba(0,0,0,.35);
+        }
+        .endless-variants-heading { color:#ffe8a0; }
+        .endless-heading-symbol { color:#ffe28a; }
+        .endless-heading-line { background:rgba(255,232,160,.42); }
+        .mode-choice.endless-variant {
+            border-color:#071710;
+            background:linear-gradient(155deg,rgba(54,157,111,.94),#173d30 58%,#13251e);
+        }
+        .mode-choice.endless-variant::before { color:#e7ffe9; opacity:.2; }
+        .mode-choice.endless-variant.is-selected { border-color:#ffe28a; border-bottom-color:#ffe28a; }
+        #btn-mode-launch {
+            border:3px solid #071710 !important; border-radius:8px !important;
+            box-shadow:0 4px 0 #06130e, inset 0 2px 0 rgba(255,255,255,.3);
+            text-shadow:0 1px 0 rgba(255,255,255,.25);
+        }
+        #btn-mode-back { border:2px solid #071710 !important; border-radius:8px !important; box-shadow:0 3px 0 #06130e; }
+        @media(max-width:900px) { .mode-choice { border-radius:9px; } }
+
+        /* Readability pass: shop + settings text should be comfortable at a glance. */
+        #stage-shop h2 { font-size:clamp(18px,2vw,23px) !important; line-height:1.2; }
+        #stage-shop #shop-banner-quote { font-size:15px !important; line-height:1.4; color:#e0e4dc !important; }
+        #stage-shop > div > div > .font-pixel,
+        #stage-shop .font-pixel.text-\[10px\],
+        #stage-shop .font-pixel.text-\[9px\] { font-size:14px !important; line-height:1.35; }
+        #stage-shop #btn-shop-reroll,
+        #stage-shop #btn-next-blind,
+        #stage-shop #btn-shop-open-forge { font-size:13px !important; }
+        #stage-shop #shop-items-grid > div,
+        #stage-shop #shop-dice-grid > div { min-height:132px; }
+        #stage-shop #shop-items-grid .font-bold.text-xs,
+        #stage-shop #shop-dice-grid .font-bold.text-xs { font-size:16px !important; line-height:1.25; }
+        #stage-shop #shop-items-grid .text-\[11px\],
+        #stage-shop #shop-dice-grid .text-\[11px\] { font-size:14px !important; line-height:1.4; color:#d7ded8 !important; }
+        #stage-shop #shop-items-grid .font-pixel,
+        #stage-shop #shop-dice-grid .pixel-btn { font-size:12px !important; }
+        #stage-shop .text-xs { font-size:14px !important; line-height:1.4; }
+
+        #modal-settings .modal-box > div:first-child h3 { font-size:18px !important; line-height:1.35; }
+        #modal-settings .modal-box .font-pixel { font-size:14px !important; line-height:1.35; }
+        #modal-settings .modal-box .text-\[10px\],
+        #modal-settings .modal-box .text-\[9px\],
+        #modal-settings .modal-box .text-\[8px\] { font-size:13px !important; line-height:1.4; }
+        #modal-settings .modal-box .text-xs { font-size:14px !important; line-height:1.4; }
+        #modal-settings .modal-box .text-\[10px\].leading-tight { line-height:1.45; }
+        #modal-settings .modal-box button { font-size:13px !important; line-height:1.35; }
+        #modal-settings #settings-skin-swatches button { min-height:38px; }
+        #modal-settings #settings-qol-list > div { padding-top:10px; padding-bottom:10px; }
+        #modal-settings #settings-qol-list > div > div:first-child > div:first-child { font-size:15px !important; }
+        #modal-settings #settings-qol-list > div > div:first-child > div:last-child { font-size:13px !important; color:#c5ccd5 !important; line-height:1.45; }
+
+        /* Endless variants unfold like dealt cards, with a little spring and stagger. */
+        .endless-variants-wrap { display:none; transform-origin:top center; }
+        #mode-select-screen.show-endless-variants .endless-variants-wrap {
+            display:block;
+            animation:endlessPanelUnfold 480ms cubic-bezier(.2,.9,.25,1.18) both;
+        }
+        #mode-select-screen.show-endless-variants .endless-variants-heading {
+            animation:endlessHeadingIn 360ms cubic-bezier(.2,.9,.25,1.15) both;
+        }
+        #mode-select-screen.show-endless-variants .endless-variant {
+            animation:endlessCardDeal 520ms cubic-bezier(.18,.95,.28,1.25) both;
+        }
+        #mode-select-screen.show-endless-variants .endless-variant:nth-child(1) { animation-delay:55ms; }
+        #mode-select-screen.show-endless-variants .endless-variant:nth-child(2) { animation-delay:125ms; }
+        #mode-select-screen.show-endless-variants .endless-variant:nth-child(3) { animation-delay:195ms; }
+        @keyframes endlessPanelUnfold {
+            0% { opacity:0; clip-path:inset(0 0 100% 0); transform:translateY(-16px) scaleY(.82); }
+            65% { opacity:1; clip-path:inset(0 0 0 0); transform:translateY(3px) scaleY(1.025); }
+            100% { opacity:1; clip-path:inset(0 0 0 0); transform:translateY(0) scaleY(1); }
+        }
+        @keyframes endlessHeadingIn {
+            0% { opacity:0; transform:translateX(-18px); }
+            100% { opacity:1; transform:translateX(0); }
+        }
+        @keyframes endlessCardDeal {
+            0% { opacity:0; transform:translateY(-22px) rotateX(18deg) scale(.88); filter:brightness(1.5); }
+            68% { opacity:1; transform:translateY(4px) rotateX(-2deg) scale(1.025); filter:brightness(1.12); }
+            100% { opacity:1; transform:translateY(0) rotateX(0) scale(1); filter:brightness(1); }
+        }
+        @media(prefers-reduced-motion:reduce) {
+            #mode-select-screen.show-endless-variants .endless-variants-wrap,
+            #mode-select-screen.show-endless-variants .endless-variants-heading,
+            #mode-select-screen.show-endless-variants .endless-variant { animation:none !important; }
+        }
     </style>
 
     <!-- =====================================================================
@@ -1086,7 +1415,7 @@
          DEDICATED GAME MODE SELECTION SCREEN (SHOWN ONLY AFTER HITTING PLAY)
          ===================================================================== -->
     <div id="mode-select-screen" class="is-hidden">
-        <div class="title-stage max-w-[1180px]">
+        <div class="title-stage max-w-[1120px]">
             <div class="text-center">
                 <div class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-slate-950/85 border-2 border-sky-400/75 font-pixel text-[9px] text-sky-300 tracking-widest mb-2 shadow-lg">
                     <span>🎲</span><span>SELECT RUN RULESET</span><span>⚖️</span>
@@ -1094,45 +1423,69 @@
                 <h2 class="font-pixel-title text-2xl sm:text-3xl text-amber-300 tracking-wider">CHOOSE GAME MODE</h2>
             </div>
 
-            <div class="mode-select-grid w-full grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4">
-                <button id="btn-mode-classic" class="mode-choice mode-classic is-selected text-left" aria-pressed="true">
-                    <div class="mode-card-top"><span class="mode-icon">🎲</span><span id="badge-mode-classic" class="mode-select-badge">SELECTED</span></div>
-                    <div class="mode-card-kicker">THE ORIGINAL</div><div class="mode-card-title">CLASSIC</div>
+            <div class="mode-select-grid w-full">
+                <button id="btn-mode-classic" class="mode-choice mode-classic is-selected text-left" data-symbol="⚄" aria-pressed="true">
+                    <div class="mode-card-top"><span class="mode-icon" aria-hidden="true">⚄</span><span id="badge-mode-classic" class="mode-select-badge">SELECTED</span></div>
+                    <div class="mode-card-kicker">STANDARD</div><div class="mode-card-title">CLASSIC</div>
                     <p>Build your dice engine, stack charms, and conquer the eight Antes.</p>
                     <div class="mode-card-features"><span>✓ 8-Ante campaign</span><span>✓ Random special events</span><span>✓ Balanced progression</span></div>
                     <div class="mode-card-footer"><span>STANDARD RULESET</span><span>01 / 05</span></div>
                 </button>
-                <button id="btn-mode-debuffs" class="mode-choice mode-debuffs text-left" aria-pressed="false">
-                    <div class="mode-card-top"><span class="mode-icon">⚖️</span><span id="badge-mode-debuffs" class="mode-select-badge">SELECT</span></div>
-                    <div class="mode-card-kicker">CURSED CONTRACT</div><div class="mode-card-title">DEBUFFS OVER BUFFS</div>
+                <button id="btn-mode-debuffs" class="mode-choice mode-debuffs text-left" data-symbol="⚖" aria-pressed="false">
+                    <div class="mode-card-top"><span class="mode-icon" aria-hidden="true">⚖</span><span id="badge-mode-debuffs" class="mode-select-badge">SELECT</span></div>
+                    <div class="mode-card-kicker">CHALLENGE</div><div class="mode-card-title">DEBUFFS OVER BUFFS</div>
                     <p>Take a free mandatory Debuff every Blind, then earn a free Boss blessing to fight back.</p>
                     <div class="mode-card-features"><span>! Mandatory free Debuffs</span><span>! 10 tactical curses</span><span>★ Boss blessings</span></div>
                     <div class="mode-card-footer"><span>TACTICAL SURVIVAL</span><span>02 / 05</span></div>
                 </button>
-                <button id="btn-mode-endless" class="mode-choice mode-endless text-left" aria-pressed="false">
-                    <div class="mode-card-top"><span class="mode-icon">♾️</span><span id="badge-mode-endless" class="mode-select-badge">SELECT</span></div>
-                    <div class="mode-card-kicker">NO FINISH LINE</div><div class="mode-card-title">ENDLESS</div>
+                <button id="btn-mode-endless" class="mode-choice mode-endless text-left" data-symbol="∞" aria-pressed="false">
+                    <div class="mode-card-top"><span class="mode-icon endless-symbol" aria-hidden="true">∞</span><span id="badge-mode-endless" class="mode-select-badge">SELECT</span></div>
+                    <div class="mode-card-kicker">ENDURANCE</div><div class="mode-card-title">ENDLESS</div>
                     <p>Keep your run alive beyond Ante 8 as targets climb higher and higher.</p>
                     <div class="mode-card-features"><span>∞ Infinite Ante progression</span><span>↑ Scaling blind targets</span><span>✓ Preserve your build</span></div>
                     <div class="mode-card-footer"><span>ENDURANCE MODE</span><span>03 / 05</span></div>
                 </button>
-                <button id="btn-mode-highstakes" class="mode-choice mode-highstakes text-left" aria-pressed="false">
-                    <div class="mode-card-top"><span class="mode-icon">🔥</span><span id="badge-mode-highstakes" class="mode-select-badge">SELECT</span></div>
-                    <div class="mode-card-kicker">THE PRESSURE NEVER STOPS</div><div class="mode-card-title">HIGH STAKES</div>
+                <button id="btn-mode-highstakes" class="mode-choice mode-highstakes text-left" data-symbol="▲" aria-pressed="false">
+                    <div class="mode-card-top"><span class="mode-icon" aria-hidden="true">▲</span><span id="badge-mode-highstakes" class="mode-select-badge">SELECT</span></div>
+                    <div class="mode-card-kicker">HARD</div><div class="mode-card-title">HIGH STAKES</div>
                     <p>Every new Ante raises the pressure. Blind targets gain an extra 12% per Ante.</p>
                     <div class="mode-card-features"><span>↑ +12% target per Ante</span><span>↑ Compounds with Ante scaling</span><span>! No free advantages</span></div>
                     <div class="mode-card-footer"><span>DIFFICULTY MODE</span><span>04 / 05</span></div>
                 </button>
-                <button id="btn-mode-chaos" class="mode-choice mode-chaos text-left" aria-pressed="false">
-                    <div class="mode-card-top"><span class="mode-icon">🌀</span><span id="badge-mode-chaos" class="mode-select-badge">SELECT</span></div>
-                    <div class="mode-card-kicker">EXPECT THE UNEXPECTED</div><div class="mode-card-title">CHAOS</div>
+                <button id="btn-mode-chaos" class="mode-choice mode-chaos text-left" data-symbol="✦" aria-pressed="false">
+                    <div class="mode-card-top"><span class="mode-icon" aria-hidden="true">✦</span><span id="badge-mode-chaos" class="mode-select-badge">SELECT</span></div>
+                    <div class="mode-card-kicker">RANDOM</div><div class="mode-card-title">CHAOS</div>
                     <p>A random twist hits every Blind. Sometimes it helps. Sometimes it ruins everything.</p>
                     <div class="mode-card-features"><span>? Random Blind modifiers</span><span>+ Bonus hands or rerolls</span><span>− Sudden penalties</span></div>
                     <div class="mode-card-footer"><span>RANDOMIZED RUN</span><span>05 / 05</span></div>
                 </button>
             </div>
 
-            <div class="title-dock-panel p-3.5 max-w-[1180px]">
+            <div class="endless-variants-wrap w-full">
+                <div class="endless-variants-heading"><span class="endless-heading-symbol">∞</span> ENDLESS RULESETS <span class="endless-heading-line"></span></div>
+                <div class="endless-variants-grid">
+                    <button id="btn-mode-endless-debuffs" class="mode-choice endless-variant text-left" data-symbol="∞⚖" aria-pressed="false">
+                        <div class="mode-card-top"><span class="mode-icon">∞⚖</span><span id="badge-mode-endless-debuffs" class="mode-select-badge">SELECT</span></div>
+                        <div class="mode-card-kicker">ENDLESS CHALLENGE</div><div class="mode-card-title">ENDLESS DEBUFFS</div>
+                        <p>Survive an infinite run with a mandatory Debuff every Blind and a Boss blessing to help you recover.</p>
+                        <div class="mode-card-features"><span>∞ Infinite Ante progression</span><span>! Mandatory Debuffs</span><span>★ Boss blessings</span></div>
+                    </button>
+                    <button id="btn-mode-endless-highstakes" class="mode-choice endless-variant text-left" data-symbol="∞▲" aria-pressed="false">
+                        <div class="mode-card-top"><span class="mode-icon">∞▲</span><span id="badge-mode-endless-highstakes" class="mode-select-badge">SELECT</span></div>
+                        <div class="mode-card-kicker">ENDLESS HARD MODE</div><div class="mode-card-title">ENDLESS HIGH STAKES</div>
+                        <p>Go past Ante 8 while blind targets keep gaining the extra High Stakes scaling.</p>
+                        <div class="mode-card-features"><span>∞ Infinite Ante progression</span><span>↑ +12% target per Ante</span><span>! No free advantages</span></div>
+                    </button>
+                    <button id="btn-mode-endless-chaos" class="mode-choice endless-variant text-left" data-symbol="∞✦" aria-pressed="false">
+                        <div class="mode-card-top"><span class="mode-icon">∞✦</span><span id="badge-mode-endless-chaos" class="mode-select-badge">SELECT</span></div>
+                        <div class="mode-card-kicker">ENDLESS RANDOM</div><div class="mode-card-title">ENDLESS CHAOS</div>
+                        <p>An endless climb where every Blind brings a random twist. You never know what the dice will do.</p>
+                        <div class="mode-card-features"><span>∞ Infinite Ante progression</span><span>? Random Blind modifiers</span><span>+ Bonuses and penalties</span></div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="title-dock-panel p-3.5 max-w-[920px]">
                 <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
                     <button id="btn-mode-back" class="sm:col-span-4 pixel-btn py-3.5 px-3 bg-gradient-to-b from-slate-600 to-slate-800 text-white text-[10px]">
                         ◀ BACK
@@ -2996,7 +3349,7 @@
         function getCurrentBlindInfo() {
             const baseTargets = [300, 450, 650];
             const anteScale = Math.pow(1.65, state.ante - 1);
-            const inflationMult = (state.activeDebuff?.id === 'hyper_inflation' ? 1.25 : 1.0) * (state.gameMode === 'highstakes' ? (1 + 0.12 * (state.ante - 1)) : 1);
+            const inflationMult = (state.activeDebuff?.id === 'hyper_inflation' ? 1.25 : 1.0) * (isHighStakesMode() ? (1 + 0.12 * (state.ante - 1)) : 1);
 
             if (state.blindIndex === 0) {
                 return {
@@ -3037,7 +3390,7 @@
             state.activeEvent = null;
 
             const info = getCurrentBlindInfo();
-            if (state.gameMode === 'debuffs') {
+            if (isDebuffMode()) {
                 openDebuffDraftModal(info.isBoss);
             } else {
                 finalizeBlindStart(isFirstBlind);
@@ -3049,7 +3402,7 @@
             showStage('play');
             renderAll();
 
-            if (state.gameMode === 'chaos' && state.chaosEffect) {
+            if (isChaosMode() && state.chaosEffect) {
                 const effect = state.chaosEffect;
                 sfx.eventFanfare();
                 document.getElementById('event-modal-icon').textContent = effect.icon;
@@ -3114,7 +3467,7 @@
             state.bonusNextRerolls = 0;
             state.p2Score = 0;
             state.chaosEffect = null;
-            if (state.gameMode === 'chaos') {
+            if (isChaosMode()) {
                 const chaosEffects = [
                     { id:'wild_target', icon:'🎯', name:'TARGET SURGE', desc:'This Blind needs 25% more points.', apply:() => { state.targetScore = Math.round(state.targetScore * 1.25 / 10) * 10; } },
                     { id:'extra_hand', icon:'🖐️', name:'EXTRA BREATH', desc:'Gain 2 extra hands this Blind.', apply:() => { state.handsLeft += 2; } },
@@ -4133,7 +4486,7 @@
                     careerStats.highestAnte = state.ante;
                     saveCareerStats();
                 }
-                if (state.ante > 8 && state.gameMode !== 'endless') {
+                if (state.ante > 8 && !isEndlessMode()) {
                     openGameOverModal(true);
                     return;
                 }
@@ -4154,7 +4507,7 @@
 
             const baseTargets = [300, 450, 650];
             const anteScale = Math.pow(1.65, state.ante - 1);
-            const highStakesScale = state.gameMode === 'highstakes' ? (1 + 0.12 * (state.ante - 1)) : 1;
+            const highStakesScale = isHighStakesMode() ? (1 + 0.12 * (state.ante - 1)) : 1;
             const configs = [
                 { idx: 0, label: 'SMALL BLIND', name: 'The Warmup', target: Math.round((baseTargets[0] * anteScale * highStakesScale) / 10) * 10, reward: '$3', tag: state.skipTags[0] },
                 { idx: 1, label: 'BIG BLIND', name: 'High Stakes', target: Math.round((baseTargets[1] * anteScale * highStakesScale) / 10) * 10, reward: '$4', tag: state.skipTags[1] },
@@ -4173,7 +4526,7 @@
                             <span class="font-pixel text-[9px] text-emerald-400">${isPast ? 'CLEARED' : cfg.reward}</span>
                         </div>
                         <div class="font-bold text-base text-white mb-1">${cfg.name}</div>
-                        <div class="text-xs text-slate-300 mb-3">${cfg.desc || (state.gameMode === 'debuffs' ? 'Includes 1 FREE ($0) Debuff draft!' : 'Standard blind rules apply.')}</div>
+                        <div class="text-xs text-slate-300 mb-3">${cfg.desc || (isDebuffMode() ? 'Includes 1 FREE ($0) Debuff draft!' : 'Standard blind rules apply.')}</div>
                         <div class="bg-slate-950/80 border border-slate-700 rounded-lg px-3 py-2 flex items-center justify-between">
                             <span class="font-pixel text-[8px] text-slate-400">TARGET</span>
                             <span class="font-pixel text-sm text-rose-500">${cfg.target.toLocaleString()}</span>
@@ -4278,11 +4631,14 @@
         function renderSidebar() {
             const info = getCurrentBlindInfo();
             document.getElementById('blind-type-badge').textContent = info.type;
-            document.getElementById('hud-mode-badge').classList.toggle('hidden', !['debuffs','endless','highstakes','chaos'].includes(state.gameMode));
-            if (state.gameMode === 'endless') document.getElementById('hud-mode-badge').textContent = '♾️ ENDLESS MODE';
-            else if (state.gameMode === 'debuffs') document.getElementById('hud-mode-badge').textContent = '⚖️ DEBUFFS OVER BUFFS';
-            else if (state.gameMode === 'highstakes') document.getElementById('hud-mode-badge').textContent = '🔥 HIGH STAKES';
-            else if (state.gameMode === 'chaos') document.getElementById('hud-mode-badge').textContent = '🌀 CHAOS MODE';
+            document.getElementById('hud-mode-badge').classList.toggle('hidden', !['debuffs','endless','highstakes','chaos','endless-debuffs','endless-highstakes','endless-chaos'].includes(state.gameMode));
+            if (state.gameMode === 'endless') document.getElementById('hud-mode-badge').textContent = '∞ ENDLESS MODE';
+            else if (state.gameMode === 'endless-debuffs') document.getElementById('hud-mode-badge').textContent = '∞⚖ ENDLESS DEBUFFS';
+            else if (state.gameMode === 'endless-highstakes') document.getElementById('hud-mode-badge').textContent = '∞▲ ENDLESS HIGH STAKES';
+            else if (state.gameMode === 'endless-chaos') document.getElementById('hud-mode-badge').textContent = '∞✦ ENDLESS CHAOS';
+            else if (state.gameMode === 'debuffs') document.getElementById('hud-mode-badge').textContent = '⚖ DEBUFFS OVER BUFFS';
+            else if (state.gameMode === 'highstakes') document.getElementById('hud-mode-badge').textContent = '▲ HIGH STAKES';
+            else if (state.gameMode === 'chaos') document.getElementById('hud-mode-badge').textContent = '✦ CHAOS MODE';
             document.getElementById('blind-reward-text').textContent = '$'.repeat(Math.min(5, info.reward));
             document.getElementById('blind-name').textContent = info.name;
             document.getElementById('blind-desc').textContent = info.desc;
@@ -4413,7 +4769,7 @@
             document.getElementById('pill-rerolls')?.classList.toggle('stat-danger-pulse', state.rerollsLeft === 0);
 
             document.getElementById('bank-val').textContent = `$${state.bank}`;
-            document.getElementById('ante-val').textContent = state.gameMode === 'endless' ? `${state.ante}/∞` : `${state.ante}/8`;
+            document.getElementById('ante-val').textContent = isEndlessMode() ? `${state.ante}/∞` : `${state.ante}/8`;
             document.getElementById('round-val').textContent = `${state.round}`;
             document.getElementById('bag-count').textContent = state.diceBag.length;
             document.getElementById('charm-count').textContent = state.charms.length;
@@ -4923,7 +5279,7 @@
 
             container.innerHTML = `
                 <div class="rounded-xl border border-amber-400/50 bg-slate-900/90 p-3.5">
-                    <div class="font-pixel text-[10px] text-amber-300 mb-2.5">CURRENT RUN STATS (ANTE ${state.ante}/${state.gameMode === 'endless' ? '∞' : '8'} • ${state.gameMode === 'debuffs' ? 'DEBUFFS OVER BUFFS' : state.gameMode === 'endless' ? 'ENDLESS' : state.gameMode === 'highstakes' ? 'HIGH STAKES' : state.gameMode === 'chaos' ? 'CHAOS' : 'CLASSIC'})</div>
+                    <div class="font-pixel text-[10px] text-amber-300 mb-2.5">CURRENT RUN STATS (ANTE ${state.ante}/${isEndlessMode() ? '∞' : '8'} • ${state.gameMode === 'endless-debuffs' ? 'ENDLESS DEBUFFS' : state.gameMode === 'endless-highstakes' ? 'ENDLESS HIGH STAKES' : state.gameMode === 'endless-chaos' ? 'ENDLESS CHAOS' : state.gameMode === 'debuffs' ? 'DEBUFFS OVER BUFFS' : state.gameMode === 'endless' ? 'ENDLESS' : state.gameMode === 'highstakes' ? 'HIGH STAKES' : state.gameMode === 'chaos' ? 'CHAOS' : 'CLASSIC'})</div>
                     <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 text-xs">
                         <div class="bg-slate-950/80 border border-slate-800 rounded-lg p-2.5">
                             <span class="text-slate-400 text-[10px] block">TOTAL RUN SCORE</span>
@@ -5118,14 +5474,17 @@
             document.getElementById('btn-gameover-continue').classList.toggle('hidden', !won);
             document.getElementById('btn-gameover-restart').classList.toggle('sm:col-span-2', !won);
 
-            document.getElementById('go-mode-badge').classList.toggle('hidden', !['debuffs','endless','highstakes','chaos'].includes(state.gameMode));
-            if (state.gameMode === 'endless') document.getElementById('go-mode-badge').textContent = '♾️ ENDLESS MODE';
-            else if (state.gameMode === 'debuffs') document.getElementById('go-mode-badge').textContent = '⚖️ DEBUFFS OVER BUFFS MODE';
-            else if (state.gameMode === 'highstakes') document.getElementById('go-mode-badge').textContent = '🔥 HIGH STAKES MODE';
-            else if (state.gameMode === 'chaos') document.getElementById('go-mode-badge').textContent = '🌀 CHAOS MODE';
+            document.getElementById('go-mode-badge').classList.toggle('hidden', !['debuffs','endless','highstakes','chaos','endless-debuffs','endless-highstakes','endless-chaos'].includes(state.gameMode));
+            if (state.gameMode === 'endless') document.getElementById('go-mode-badge').textContent = '∞ ENDLESS MODE';
+            else if (state.gameMode === 'endless-debuffs') document.getElementById('go-mode-badge').textContent = '∞⚖ ENDLESS DEBUFFS';
+            else if (state.gameMode === 'endless-highstakes') document.getElementById('go-mode-badge').textContent = '∞▲ ENDLESS HIGH STAKES';
+            else if (state.gameMode === 'endless-chaos') document.getElementById('go-mode-badge').textContent = '∞✦ ENDLESS CHAOS';
+            else if (state.gameMode === 'debuffs') document.getElementById('go-mode-badge').textContent = '⚖ DEBUFFS OVER BUFFS MODE';
+            else if (state.gameMode === 'highstakes') document.getElementById('go-mode-badge').textContent = '▲ HIGH STAKES MODE';
+            else if (state.gameMode === 'chaos') document.getElementById('go-mode-badge').textContent = '✦ CHAOS MODE';
 
             const rs = state.runStats;
-            document.getElementById('go-ante').textContent = state.gameMode === 'endless' ? `${state.ante}/∞` : `${Math.min(8, state.ante)}/8`;
+            document.getElementById('go-ante').textContent = isEndlessMode() ? `${state.ante}/∞` : `${Math.min(8, state.ante)}/8`;
             document.getElementById('go-best').textContent = state.bestHandScore.toLocaleString();
             document.getElementById('go-total-score').textContent = rs.totalScore.toLocaleString();
             document.getElementById('go-hands-played').textContent = rs.handsPlayed;
@@ -5262,14 +5621,24 @@
             }
         }
 
+        function isEndlessMode(mode = state.gameMode) { return mode === 'endless' || String(mode).startsWith('endless-'); }
+        function isDebuffMode(mode = state.gameMode) { return mode === 'debuffs' || mode === 'endless-debuffs'; }
+        function isHighStakesMode(mode = state.gameMode) { return mode === 'highstakes' || mode === 'endless-highstakes'; }
+        function isChaosMode(mode = state.gameMode) { return mode === 'chaos' || mode === 'endless-chaos'; }
+
         function setSelectedGameMode(mode) {
             selectedGameMode = mode;
+            const modeScreen = document.getElementById('mode-select-screen');
+            if (modeScreen) modeScreen.classList.toggle('show-endless-variants', mode === 'endless' || String(mode).startsWith('endless-'));
             const configs = {
-                classic: { btn: 'btn-mode-classic', badge: 'badge-mode-classic', active: 'border-amber-400 ring-2 ring-amber-400/60' },
-                debuffs: { btn: 'btn-mode-debuffs', badge: 'badge-mode-debuffs', active: 'border-purple-400 ring-2 ring-purple-400/60' },
-                endless: { btn: 'btn-mode-endless', badge: 'badge-mode-endless', active: 'border-emerald-400 ring-2 ring-emerald-400/60' },
-                highstakes: { btn: 'btn-mode-highstakes', badge: 'badge-mode-highstakes', active: 'border-rose-400 ring-2 ring-rose-400/60' },
-                chaos: { btn: 'btn-mode-chaos', badge: 'badge-mode-chaos', active: 'border-sky-400 ring-2 ring-sky-400/60' }
+                classic: { btn: 'btn-mode-classic', badge: 'badge-mode-classic' },
+                debuffs: { btn: 'btn-mode-debuffs', badge: 'badge-mode-debuffs' },
+                endless: { btn: 'btn-mode-endless', badge: 'badge-mode-endless' },
+                highstakes: { btn: 'btn-mode-highstakes', badge: 'badge-mode-highstakes' },
+                chaos: { btn: 'btn-mode-chaos', badge: 'badge-mode-chaos' },
+                'endless-debuffs': { btn: 'btn-mode-endless-debuffs', badge: 'badge-mode-endless-debuffs' },
+                'endless-highstakes': { btn: 'btn-mode-endless-highstakes', badge: 'badge-mode-endless-highstakes' },
+                'endless-chaos': { btn: 'btn-mode-endless-chaos', badge: 'badge-mode-endless-chaos' }
             };
             Object.entries(configs).forEach(([key, cfg]) => {
                 const btn = document.getElementById(cfg.btn);
@@ -5837,6 +6206,14 @@
             document.getElementById('btn-mode-chaos').addEventListener('click', () => {
                 sfx.click(); setSelectedGameMode('chaos');
                 springPop(document.getElementById('btn-mode-chaos'), 1.04, 220);
+            });
+            ['endless-debuffs', 'endless-highstakes', 'endless-chaos'].forEach((mode) => {
+                const button = document.getElementById(`btn-mode-${mode}`);
+                button.addEventListener('click', () => {
+                    sfx.click();
+                    setSelectedGameMode(mode);
+                    springPop(button, 1.03, 220);
+                });
             });
 
             // Title Screen Play -> Opens Dedicated Mode Selection Screen
