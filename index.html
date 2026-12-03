@@ -391,7 +391,7 @@
             border-radius: 5px;
             background: rgba(7, 10, 16, 0.38);
             border: 1px solid rgba(255, 255, 255, 0.22);
-            font-size: 7px;
+            font-size: 8.4px;
             line-height: 1.2;
             vertical-align: middle;
         }
@@ -652,17 +652,17 @@
 
         .poly-num-val {
             font-family: 'M6X11', monospace;
-            font-size: 16px;
+            font-size: 19.2px;
             line-height: 1;
             text-shadow: 0 2px 0 rgba(0, 0, 0, 0.55);
             z-index: 2;
         }
         @media (min-width: 1024px) {
-            .poly-num-val { font-size: 19px; }
+            .poly-num-val { font-size: 22.8px; }
         }
         .poly-sides-tag {
             font-family: 'M6X11', monospace;
-            font-size: 7px;
+            font-size: 8.4px;
             opacity: 0.85;
             margin-top: 3px;
             z-index: 2;
@@ -804,7 +804,7 @@
         }
         .charm-rarity-tag {
             font-family: 'M6X11', monospace;
-            font-size: 6.5px;
+            font-size: 7.8px;
             padding: 2px 6px;
             border-radius: 5px;
             border: 2px solid #070a10;
@@ -977,7 +977,7 @@
             z-index: 70;
             pointer-events: none;
             font-family: 'M6X11', monospace;
-            font-size: 13px;
+            font-size: 15.6px;
             text-shadow: 0 3px 0 #070a10, -2px 0 0 #070a10, 2px 0 0 #070a10, 0 -2px 0 #070a10;
             animation: calloutBouncePop 1s cubic-bezier(0.22, 1.4, 0.36, 1) forwards;
         }
@@ -986,7 +986,230 @@
             28% { opacity: 1; transform: translate(-50%, -18px) scale(1.24) rotate(3deg); }
             100% { opacity: 0; transform: translate(-50%, -52px) scale(0.95) rotate(0deg); }
         }
+    
+        /* Global readability pass: enlarge rem-based utility text and improve line spacing. */
+        html { font-size: 108%; }
+        body { line-height: 1.18; }
+        button, input, select, textarea { line-height: 1.2; }
+</style>
+
+    <style id="rollatro-typography-hierarchy">
+        /* Stronger visual hierarchy: the ROLLATRO wordmark is the hero. */
+        #title-logo {
+            font-size: clamp(4.6rem, 11vw, 8.5rem) !important;
+            line-height: 1 !important;
+            letter-spacing: .045em !important;
+            gap: 0 !important;
+        }
+        #title-logo .title-letter {
+            padding: 0 3px;
+        }
+        #intro-brand-text {
+            font-size: clamp(3.8rem, 9vw, 6.8rem) !important;
+            line-height: 1 !important;
+        }
+
+        /* Supporting labels around dice should stay compact and secondary. */
+        .die-badge {
+            font-size: 8px !important;
+            min-height: 19px !important;
+            padding: 2px 4px !important;
+        }
+        .poly-sides-tag {
+            font-size: 7px !important;
+            line-height: 1 !important;
+        }
+        .die-wrapper .font-pixel,
+        .die-wrapper [class*="text-["] {
+            font-size: 8px !important;
+            line-height: 1.05 !important;
+        }
+        .charm-rarity-tag {
+            font-size: 7px !important;
+        }
+        #rollatro-hover-tooltip #tt-desc {
+            font-size: 10px !important;
+            line-height: 1.2 !important;
+        }
+        #rollatro-hover-tooltip #tt-tag,
+        #rollatro-hover-tooltip #tt-subtag,
+        #rollatro-hover-tooltip #tt-footer {
+            font-size: 7px !important;
+        }
+
+        @media (max-width: 520px) {
+            #title-logo { font-size: clamp(3.3rem, 15vw, 5.2rem) !important; }
+            #intro-brand-text { font-size: clamp(3rem, 12vw, 4.5rem) !important; }
+        }
     </style>
+
+
+    <style id="rollatro-compact-game-header">
+        /* Keep the in-run sidebar header compact; this is secondary UI, not branding. */
+        #game-sidebar > .pixel-panel:first-child {
+            padding: 7px !important;
+            gap: 5px !important;
+            min-height: 0 !important;
+            border-width: 2px !important;
+            border-radius: 11px !important;
+        }
+        #sidebar-mini-die {
+            width: 27px !important;
+            height: 27px !important;
+            padding: 3px !important;
+            border-width: 2px !important;
+            border-radius: 7px !important;
+        }
+        #game-sidebar > .pixel-panel:first-child .font-pixel {
+            font-size: 10px !important;
+            line-height: 1 !important;
+            letter-spacing: .04em !important;
+        }
+        #btn-return-title {
+            font-size: 8px !important;
+            line-height: 1 !important;
+            padding: 2px 0 0 !important;
+        }
+        #game-sidebar > .pixel-panel:first-child .flex.items-center.gap-1 > button {
+            font-size: 8px !important;
+            line-height: 1 !important;
+            min-height: 27px !important;
+            min-width: 27px !important;
+            padding: 5px 6px !important;
+            border-width: 2px !important;
+            border-radius: 9px !important;
+            box-shadow: 0 3px 0 #070a10 !important;
+        }
+        #btn-new-run {
+            min-width: 35px !important;
+            padding-left: 6px !important;
+            padding-right: 6px !important;
+            font-size: 7px !important;
+        }
+        @media (max-width: 420px) {
+            #game-sidebar > .pixel-panel:first-child { padding: 5px !important; }
+            #sidebar-mini-die { width: 24px !important; height: 24px !important; }
+            #game-sidebar > .pixel-panel:first-child .flex.items-center.gap-1 > button {
+                min-width: 24px !important; min-height: 24px !important; padding: 4px !important;
+            }
+        }
+    </style>
+
+
+
+    <style id="rollatro-mobile-dashboard-fit">
+        /* Keep the entire run dashboard visible on short/mobile screens. */
+        @media (max-width: 600px) {
+            #app-container { padding-bottom: 4px !important; }
+            .game-shell { gap: 6px !important; padding: 5px !important; }
+            #game-sidebar {
+                gap: 6px !important;
+                padding: 6px !important;
+                border-width: 2px !important;
+                border-radius: 13px !important;
+            }
+            #game-sidebar > .pixel-panel { border-radius: 12px !important; }
+            #blind-panel { padding: 7px !important; }
+            #blind-panel > .flex.items-center.justify-between { margin-bottom: 5px !important; }
+            #blind-panel > .flex.items-center.gap-3\.5 {
+                gap: 8px !important;
+                margin-bottom: 6px !important;
+            }
+            .rollatro-blind-chip {
+                width: 42px !important;
+                height: 42px !important;
+                border-width: 3px !important;
+            }
+            #blind-icon { width: 21px !important; height: 21px !important; }
+            #blind-name { font-size: 13px !important; line-height: 1.05 !important; }
+            #blind-desc { font-size: 9px !important; line-height: 1.1 !important; }
+            #blind-reward-text { font-size: 8px !important; }
+            #blind-type-badge { padding: 3px 5px !important; font-size: 7px !important; }
+            #btn-open-debuffs { padding: 3px 5px !important; font-size: 6px !important; }
+            #blind-panel .bg-slate-950\/90 { padding: 5px 8px !important; border-width: 1px !important; }
+            #blind-panel #target-score { font-size: 13px !important; }
+
+            #round-score-panel { padding: 7px 9px !important; }
+            #round-score-panel .flex.items-center.justify-between { margin-bottom: 4px !important; }
+            #round-score-panel #round-score { font-size: 14px !important; }
+            #round-score-panel .w-full.h-4 { height: 10px !important; border-width: 1px !important; }
+
+            #game-sidebar > .pixel-panel.border-slate-500 { padding: 8px !important; }
+            #game-sidebar > .pixel-panel.border-slate-500 > .flex.items-center.justify-between { margin-bottom: 6px !important; }
+            #hand-name { font-size: 10px !important; }
+            #hand-level { font-size: 7px !important; padding: 2px 5px !important; }
+            #game-sidebar .rollatro-score-plate { padding: 5px !important; min-height: 55px !important; }
+            #game-sidebar .rollatro-score-plate .plate-content > div:first-child { font-size: 7px !important; }
+            #game-sidebar .rollatro-score-plate #chips-val,
+            #game-sidebar .rollatro-score-plate #mult-val { font-size: 14px !important; }
+            #est-score-row { margin-top: 6px !important; padding-top: 5px !important; }
+
+            #game-sidebar > .grid.grid-cols-2 { gap: 5px !important; }
+            #game-sidebar .rollatro-stat-pill { padding: 5px 6px !important; min-height: 54px !important; border-radius: 10px !important; }
+            #game-sidebar .rollatro-stat-pill .font-pixel:first-child { margin-bottom: 2px !important; font-size: 7px !important; }
+            #game-sidebar .rollatro-stat-pill #hands-left,
+            #game-sidebar .rollatro-stat-pill #rerolls-left,
+            #game-sidebar .rollatro-stat-pill #bank-val { font-size: 14px !important; }
+            #pill-ante .text-sm { font-size: 11px !important; }
+            #pill-ante #round-val { font-size: 8px !important; }
+            #game-sidebar .grid.grid-cols-2 button.pixel-btn { padding: 7px 5px !important; min-height: 35px !important; font-size: 8px !important; }
+        }
+        @media (max-width: 380px) {
+            #game-sidebar { gap: 5px !important; padding: 5px !important; }
+            #game-sidebar > .pixel-panel.border-slate-500 { padding: 6px !important; }
+            #game-sidebar .rollatro-stat-pill { min-height: 49px !important; }
+            #game-sidebar .rollatro-score-plate { min-height: 50px !important; }
+        }
+    </style>
+
+
+    <style id="rollatro-pixel-icon-polish">
+      /* Emoji-like symbols should sit directly on the felt, not inside their own pill/border. */
+      .pixel-icon, .emoji-icon, .shop-symbol, .hud-symbol { display:inline-flex; align-items:center; justify-content:center; background:transparent !important; border:0 !important; outline:0 !important; box-shadow:none !important; border-radius:0 !important; padding:0 !important; text-shadow:1px 2px 0 #070a10, 0 0 7px currentColor; filter:saturate(.82) contrast(1.08); }
+      .pixel-icon svg, .emoji-icon svg, .shop-symbol svg, .hud-symbol svg { filter:drop-shadow(1px 2px 0 #070a10); }
+      .pixel-btn .pixel-icon, .pixel-btn .emoji-icon { vertical-align:-.12em; }
+      #shop-items-grid { align-items:stretch; }
+      #shop-items-grid > div { min-width:0; }
+      @media (max-width:640px) { #shop-items-grid { grid-template-columns:repeat(2,minmax(0,1fr)) !important; gap:8px !important; } #shop-items-grid > div { padding:9px !important; } #shop-items-grid .w-10.h-10 { width:30px !important; height:30px !important; } }
+    </style>
+
+
+    <style id="rollatro-shop-compact-and-hotter-fire">
+        /* Compact shop typography: keep item names clear, but make supporting copy smaller. */
+        #stage-shop h2 { font-size:clamp(18px,2vw,23px) !important; line-height:1.15 !important; }
+        #stage-shop #shop-banner-quote { font-size:12px !important; line-height:1.3 !important; }
+        #stage-shop > div > div > .font-pixel,
+        #stage-shop .font-pixel.text-\[10px\],
+        #stage-shop .font-pixel.text-\[9px\] { font-size:12px !important; line-height:1.25 !important; }
+        #stage-shop #btn-shop-reroll,
+        #stage-shop #btn-next-blind,
+        #stage-shop #btn-shop-open-forge { font-size:11px !important; }
+        #stage-shop #shop-items-grid > div,
+        #stage-shop #shop-dice-grid > div { min-height:0 !important; }
+        #stage-shop #shop-items-grid .font-bold.text-xs,
+        #stage-shop #shop-dice-grid .font-bold.text-xs { font-size:14px !important; line-height:1.2 !important; }
+        #stage-shop #shop-items-grid .text-\[11px\],
+        #stage-shop #shop-dice-grid .text-\[11px\] { font-size:10px !important; line-height:1.3 !important; }
+        #stage-shop #shop-items-grid .font-pixel,
+        #stage-shop #shop-dice-grid .pixel-btn { font-size:11px !important; }
+        #stage-shop .text-xs { font-size:11px !important; line-height:1.3 !important; }
+        #stage-shop .text-\[9px\], #stage-shop .text-\[10px\] { font-size:10px !important; }
+        #stage-shop .text-\[11px\] { font-size:11px !important; }
+        @media (max-width:640px) {
+            #stage-shop { gap:10px !important; }
+            #stage-shop #shop-items-grid > div,
+            #stage-shop #shop-dice-grid > div { padding:8px !important; }
+        }
+    </style>
+
+    <style id="rollatro-charm-fit-and-fire-tune">
+      .charm-face, .charm-back { padding: 6px !important; gap: 4px; }
+      .charm-face > div:first-child { font-size: 8px !important; line-height: 1.08 !important; width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; min-height: 17px; }
+      .charm-face > div:nth-child(3) { font-size: 7px !important; line-height: 1.16 !important; width: 100%; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+      .charm-rarity-tag { font-size: 7px !important; padding: 1px 4px !important; }
+      .charm-back > div { max-width: 100%; overflow-wrap: anywhere; font-size: 7px !important; line-height: 1.14 !important; }
+    </style>
+
 </head>
 <body>
     <!-- 60FPS WebGL Arcane Celestial Dice-Table & Fire Streak Background -->
@@ -1040,7 +1263,7 @@
             background:linear-gradient(180deg,#28251d 0%,#141712 100%);
             box-shadow:0 7px 0 #070a10,inset 0 2px 0 #ffffff18;
         }
-        #mode-select-screen h2 { font-size:clamp(25px,4vw,38px); letter-spacing:.08em; text-shadow:0 4px 0 #070a10,2px 0 #070a10,-2px 0 #070a10; }
+        #mode-select-screen h2 { font-size:clamp(30px,4.8vw,45.6px); letter-spacing:.08em; text-shadow:0 4px 0 #070a10,2px 0 #070a10,-2px 0 #070a10; }
         .mode-select-grid { perspective:900px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; max-width:920px; }
         .mode-choice {
             --mode-accent:#ffec27; position:relative; isolation:isolate; overflow:hidden; min-width:0; min-height:174px;
@@ -1057,15 +1280,15 @@
         .mode-choice.is-selected { border-color:var(--mode-accent); box-shadow:0 5px 0 #070a10,0 0 0 2px #070a10,0 0 0 4px color-mix(in srgb,var(--mode-accent) 65%,transparent),0 0 18px color-mix(in srgb,var(--mode-accent) 28%,transparent); transform:translateY(-2px); }
         .mode-classic{--mode-accent:#ffec27}.mode-debuffs{--mode-accent:#c084fc}.mode-endless{--mode-accent:#34d399}.mode-highstakes{--mode-accent:#fb7185}.mode-chaos{--mode-accent:#38bdf8}
         .mode-card-top{display:flex;align-items:center;justify-content:space-between;gap:8px}
-        .mode-icon{width:34px;height:34px;display:grid;place-items:center;border:2px solid #070a10;border-radius:6px;background:color-mix(in srgb,var(--mode-accent) 22%,#151b24);box-shadow:0 3px 0 #070a10,inset 0 1px 0 #ffffff55;font-size:21px}
-        .mode-select-badge{font-size:10px;letter-spacing:.08em;padding:3px 6px;border-radius:3px;color:#c6c8c9;background:#080d12;border:1px solid #53606b}
+        .mode-icon{width:34px;height:34px;display:grid;place-items:center;border:2px solid #070a10;border-radius:6px;background:color-mix(in srgb,var(--mode-accent) 22%,#151b24);box-shadow:0 3px 0 #070a10,inset 0 1px 0 #ffffff55;font-size:25.2px}
+        .mode-select-badge{font-size:12px;letter-spacing:.08em;padding:3px 6px;border-radius:3px;color:#c6c8c9;background:#080d12;border:1px solid #53606b}
         .mode-choice.is-selected .mode-select-badge{color:#10140f;background:var(--mode-accent);border-color:var(--mode-accent)}
-        .mode-card-kicker{font-size:10px;letter-spacing:.11em;color:var(--mode-accent);margin-top:3px}
-        .mode-card-title{font-size:clamp(17px,1.8vw,22px);line-height:1.05;letter-spacing:.035em;color:#fff4d6;text-shadow:0 2px #070a10}
-        .mode-choice p{margin:1px 0 0;font-size:14px;line-height:1.25;color:#d4d5cb;min-height:34px}
-        .mode-card-features{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:auto;padding-top:6px;border-top:1px dashed #ffffff28;color:#bfc8c3;font-size:11px;line-height:1.2}
+        .mode-card-kicker{font-size:12px;letter-spacing:.11em;color:var(--mode-accent);margin-top:3px}
+        .mode-card-title{font-size:clamp(20.4px,2.16vw,26.4px);line-height:1.05;letter-spacing:.035em;color:#fff4d6;text-shadow:0 2px #070a10}
+        .mode-choice p{margin:1px 0 0;font-size:16.8px;line-height:1.25;color:#d4d5cb;min-height:34px}
+        .mode-card-features{display:flex;flex-wrap:wrap;gap:3px 9px;margin-top:auto;padding-top:6px;border-top:1px dashed #ffffff28;color:#bfc8c3;font-size:13.2px;line-height:1.2}
         .mode-card-features span::first-letter{color:var(--mode-accent)}
-        .mode-card-footer{display:flex;justify-content:space-between;gap:6px;color:#87928b;font-size:9px;letter-spacing:.08em;padding-top:3px}
+        .mode-card-footer{display:flex;justify-content:space-between;gap:6px;color:#87928b;font-size:10.8px;letter-spacing:.08em;padding-top:3px}
         #btn-mode-launch,#btn-mode-back{border-radius:7px}
         @media(max-width:760px){
             #mode-select-screen{justify-content:flex-start}
@@ -1076,11 +1299,11 @@
         }
         @media(max-width:430px){.mode-select-grid{grid-template-columns:1fr}.mode-choice{min-height:135px}}
         /* Readability + a more hand-made arcade menu treatment. */
-        #mode-select-screen h2 { font-size:clamp(30px,4.2vw,44px); letter-spacing:.035em; text-shadow:2px 3px 0 #090d0c; }
+        #mode-select-screen h2 { font-size:clamp(36px,5.04vw,52.8px); letter-spacing:.035em; text-shadow:2px 3px 0 #090d0c; }
         #mode-select-screen .title-stage { gap:1rem; }
         #mode-select-screen .title-stage > .text-center > div:first-child {
             border:0; border-radius:0; background:transparent; box-shadow:none;
-            padding:0; margin-bottom:5px; color:#d6c69a; font-size:13px; letter-spacing:.08em;
+            padding:0; margin-bottom:5px; color:#d6c69a; font-size:15.6px; letter-spacing:.08em;
         }
         #mode-select-screen .title-dock-panel {
             background:#171a16; border:3px solid #766347; border-radius:3px;
@@ -1102,24 +1325,24 @@
         }
         .mode-icon {
             width:38px; height:38px; border:1px solid #77705d; border-radius:2px;
-            background:#151813; box-shadow:2px 2px 0 #080a08; font-size:23px;
+            background:#151813; box-shadow:2px 2px 0 #080a08; font-size:27.6px;
         }
-        .mode-select-badge { font-size:12px; letter-spacing:.035em; padding:4px 7px; border-radius:2px; }
-        .mode-card-kicker { font-size:12px; letter-spacing:.04em; color:#b8ad91; }
-        .mode-card-title { font-size:clamp(21px,2vw,27px); line-height:1.12; letter-spacing:.01em; text-shadow:1px 2px #090b08; }
-        .mode-choice p { margin:2px 0 0; font-size:16px; line-height:1.28; min-height:42px; color:#e0dccd; }
-        .mode-card-features { gap:4px 10px; padding-top:7px; font-size:13px; line-height:1.3; color:#c8c5b6; border-top:1px solid #4b4b40; }
-        .mode-card-footer { font-size:11px; letter-spacing:.035em; color:#a8a18d; }
-        #btn-mode-launch { font-size:16px !important; }
-        #btn-mode-back { font-size:14px !important; }
+        .mode-select-badge { font-size:14.4px; letter-spacing:.035em; padding:4px 7px; border-radius:2px; }
+        .mode-card-kicker { font-size:14.4px; letter-spacing:.04em; color:#b8ad91; }
+        .mode-card-title { font-size:clamp(25.2px,2.4vw,32.4px); line-height:1.12; letter-spacing:.01em; text-shadow:1px 2px #090b08; }
+        .mode-choice p { margin:2px 0 0; font-size:19.2px; line-height:1.28; min-height:42px; color:#e0dccd; }
+        .mode-card-features { gap:4px 10px; padding-top:7px; font-size:15.6px; line-height:1.3; color:#c8c5b6; border-top:1px solid #4b4b40; }
+        .mode-card-footer { font-size:13.2px; letter-spacing:.035em; color:#a8a18d; }
+        #btn-mode-launch { font-size:19.2px !important; }
+        #btn-mode-back { font-size:16.8px !important; }
         @media(max-width:760px) {
             .mode-choice { min-height:176px; }
-            .mode-choice p { font-size:15px; min-height:0; }
-            .mode-card-features { font-size:12px; }
+            .mode-choice p { font-size:18px; min-height:0; }
+            .mode-card-features { font-size:14.4px; }
         }
         @media(max-width:430px) {
             .mode-choice { min-height:160px; }
-            .mode-card-title { font-size:23px; }
+            .mode-card-title { font-size:27.6px; }
         }
         /* Five-up mode row: simple, compact, and closer to a classic game menu. */
         #mode-select-screen .title-stage { width:min(1240px,96vw); max-width:1240px; gap:15px; }
@@ -1147,14 +1370,14 @@
         .mode-icon {
             width:30px;height:27px;display:grid;place-items:center;
             border:1px solid #656451;border-radius:1px;background:#101510;
-            box-shadow:none;color:#d5bd75;font-size:15px;letter-spacing:.04em;
+            box-shadow:none;color:#d5bd75;font-size:18px;letter-spacing:.04em;
         }
-        .mode-select-badge { font-size:10px;letter-spacing:0;padding:3px 5px;border-radius:1px;color:#b9b6a8;background:#101510;border:1px solid #45483e; }
+        .mode-select-badge { font-size:12px;letter-spacing:0;padding:3px 5px;border-radius:1px;color:#b9b6a8;background:#101510;border:1px solid #45483e; }
         .mode-choice.is-selected .mode-select-badge { color:#171910;background:#d5bd75;border-color:#d5bd75; }
-        .mode-card-kicker { margin-top:3px;font-size:11px;letter-spacing:.06em;color:#aaa48e; }
-        .mode-card-title { font-size:clamp(16px,1.35vw,20px);line-height:1.15;letter-spacing:0;color:#f3ecd8;text-shadow:none;overflow-wrap:anywhere; }
-        .mode-choice p { margin:0;font-size:14px;line-height:1.3;min-height:72px;color:#d0cdbf; }
-        .mode-card-features { display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid #41443a;color:#c0beaf;font-size:12px;line-height:1.25; }
+        .mode-card-kicker { margin-top:3px;font-size:13.2px;letter-spacing:.06em;color:#aaa48e; }
+        .mode-card-title { font-size:clamp(19.2px,1.62vw,24px);line-height:1.15;letter-spacing:0;color:#f3ecd8;text-shadow:none;overflow-wrap:anywhere; }
+        .mode-choice p { margin:0;font-size:16.8px;line-height:1.3;min-height:72px;color:#d0cdbf; }
+        .mode-card-features { display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-top:auto;padding-top:8px;border-top:1px solid #41443a;color:#c0beaf;font-size:14.4px;line-height:1.25; }
         .mode-card-footer { display:none; }
         #btn-mode-launch,#btn-mode-back { border-radius:2px; }
         @media(max-width:900px) {
@@ -1169,14 +1392,14 @@
         }
         @media(max-width:390px) { .mode-select-grid { grid-template-columns:1fr; } .mode-choice { min-height:0; } }
         .endless-variants-wrap { width:100%; max-width:1240px; margin-top:2px; }
-        .endless-variants-heading { display:flex; align-items:center; gap:9px; margin:0 0 7px; color:#bdb69f; font-size:12px; letter-spacing:.12em; font-weight:700; }
-        .endless-heading-symbol { color:#d5bd75; font-size:20px; line-height:1; }
+        .endless-variants-heading { display:flex; align-items:center; gap:9px; margin:0 0 7px; color:#bdb69f; font-size:14.4px; letter-spacing:.12em; font-weight:700; }
+        .endless-heading-symbol { color:#d5bd75; font-size:24px; line-height:1; }
         .endless-heading-line { height:1px; flex:1; background:#45483e; }
         .endless-variants-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:8px; }
         .mode-choice.endless-variant { min-height:188px; padding:9px; border-color:#4d5145; background:#151a16; }
-        .mode-choice.endless-variant .mode-icon { width:auto; min-width:34px; padding:0 4px; font-size:15px; color:#d5bd75; }
-        .mode-choice.endless-variant p { min-height:48px; font-size:13px; }
-        .mode-choice.endless-variant .mode-card-features { font-size:11px; gap:3px; }
+        .mode-choice.endless-variant .mode-icon { width:auto; min-width:34px; padding:0 4px; font-size:18px; color:#d5bd75; }
+        .mode-choice.endless-variant p { min-height:48px; font-size:15.6px; }
+        .mode-choice.endless-variant .mode-card-features { font-size:13.2px; gap:3px; }
         .mode-choice.endless-variant.is-selected { border-color:#d5bd75; border-bottom:4px solid #d5bd75; background:#25291f; }
         @media(max-width:620px) { .endless-variants-grid { grid-template-columns:1fr; } .mode-choice.endless-variant { min-height:0; } .mode-choice.endless-variant p { min-height:0; } }
         /* Endless sub-rulesets stay tucked away until Endless is chosen. */
@@ -1188,12 +1411,12 @@
             content:attr(data-symbol); position:absolute; z-index:0;
             inset:0; display:flex; align-items:center; justify-content:center;
             color:#d5bd75; opacity:.13;
-            font-size:clamp(112px,14vw,210px); line-height:.9;
+            font-size:clamp(134.4px,16.8vw,252px); line-height:.9;
             font-family:'M6X11',monospace; font-weight:900; letter-spacing:-.09em;
             pointer-events:none; white-space:nowrap; text-align:center;
         }
         .mode-choice.endless-variant::before {
-            font-size:clamp(82px,10vw,150px); opacity:.14;
+            font-size:clamp(98.4px,12vw,180px); opacity:.14;
         }
         .mode-choice::after {
             content:""; position:absolute; z-index:0; inset:8px;
@@ -1296,36 +1519,36 @@
         @media(max-width:900px) { .mode-choice { border-radius:9px; } }
 
         /* Readability pass: shop + settings text should be comfortable at a glance. */
-        #stage-shop h2 { font-size:clamp(18px,2vw,23px) !important; line-height:1.2; }
-        #stage-shop #shop-banner-quote { font-size:15px !important; line-height:1.4; color:#e0e4dc !important; }
+        #stage-shop h2 { font-size:clamp(21.6px,2.4vw,27.6px) !important; line-height:1.2; }
+        #stage-shop #shop-banner-quote { font-size:18px !important; line-height:1.4; color:#e0e4dc !important; }
         #stage-shop > div > div > .font-pixel,
         #stage-shop .font-pixel.text-\[10px\],
-        #stage-shop .font-pixel.text-\[9px\] { font-size:14px !important; line-height:1.35; }
+        #stage-shop .font-pixel.text-\[9px\] { font-size:16.8px !important; line-height:1.35; }
         #stage-shop #btn-shop-reroll,
         #stage-shop #btn-next-blind,
-        #stage-shop #btn-shop-open-forge { font-size:13px !important; }
+        #stage-shop #btn-shop-open-forge { font-size:15.6px !important; }
         #stage-shop #shop-items-grid > div,
         #stage-shop #shop-dice-grid > div { min-height:132px; }
         #stage-shop #shop-items-grid .font-bold.text-xs,
-        #stage-shop #shop-dice-grid .font-bold.text-xs { font-size:16px !important; line-height:1.25; }
+        #stage-shop #shop-dice-grid .font-bold.text-xs { font-size:19.2px !important; line-height:1.25; }
         #stage-shop #shop-items-grid .text-\[11px\],
-        #stage-shop #shop-dice-grid .text-\[11px\] { font-size:14px !important; line-height:1.4; color:#d7ded8 !important; }
+        #stage-shop #shop-dice-grid .text-\[11px\] { font-size:16.8px !important; line-height:1.4; color:#d7ded8 !important; }
         #stage-shop #shop-items-grid .font-pixel,
-        #stage-shop #shop-dice-grid .pixel-btn { font-size:12px !important; }
-        #stage-shop .text-xs { font-size:14px !important; line-height:1.4; }
+        #stage-shop #shop-dice-grid .pixel-btn { font-size:14.4px !important; }
+        #stage-shop .text-xs { font-size:16.8px !important; line-height:1.4; }
 
-        #modal-settings .modal-box > div:first-child h3 { font-size:18px !important; line-height:1.35; }
-        #modal-settings .modal-box .font-pixel { font-size:14px !important; line-height:1.35; }
+        #modal-settings .modal-box > div:first-child h3 { font-size:21.6px !important; line-height:1.35; }
+        #modal-settings .modal-box .font-pixel { font-size:16.8px !important; line-height:1.35; }
         #modal-settings .modal-box .text-\[10px\],
         #modal-settings .modal-box .text-\[9px\],
-        #modal-settings .modal-box .text-\[8px\] { font-size:13px !important; line-height:1.4; }
-        #modal-settings .modal-box .text-xs { font-size:14px !important; line-height:1.4; }
+        #modal-settings .modal-box .text-\[8px\] { font-size:15.6px !important; line-height:1.4; }
+        #modal-settings .modal-box .text-xs { font-size:16.8px !important; line-height:1.4; }
         #modal-settings .modal-box .text-\[10px\].leading-tight { line-height:1.45; }
-        #modal-settings .modal-box button { font-size:13px !important; line-height:1.35; }
+        #modal-settings .modal-box button { font-size:15.6px !important; line-height:1.35; }
         #modal-settings #settings-skin-swatches button { min-height:38px; }
         #modal-settings #settings-qol-list > div { padding-top:10px; padding-bottom:10px; }
-        #modal-settings #settings-qol-list > div > div:first-child > div:first-child { font-size:15px !important; }
-        #modal-settings #settings-qol-list > div > div:first-child > div:last-child { font-size:13px !important; color:#c5ccd5 !important; line-height:1.45; }
+        #modal-settings #settings-qol-list > div > div:first-child > div:first-child { font-size:18px !important; }
+        #modal-settings #settings-qol-list > div > div:first-child > div:last-child { font-size:15.6px !important; color:#c5ccd5 !important; line-height:1.45; }
 
         /* Endless variants unfold like dealt cards, with a little spring and stagger. */
         .endless-variants-wrap { display:none; transform-origin:top center; }
@@ -1361,7 +1584,28 @@
             #mode-select-screen.show-endless-variants .endless-variants-heading,
             #mode-select-screen.show-endless-variants .endless-variant { animation:none !important; }
         }
-    </style>
+    
+
+        /* Global accessibility pass: lift every tiny UI label, not just the shop/settings. */
+        html { font-size: 112.5%; }
+        body * {
+            font-size: max(16px, 1em) !important;
+        }
+        /* Keep text hierarchy while ensuring headings remain comfortably large. */
+        body :is(h1, h2, h3, h4, h5, h6) {
+            font-size: max(22px, 1em) !important;
+            line-height: 1.25;
+        }
+        body :is(button, input, select, textarea, option) {
+            font-size: max(16px, 1em) !important;
+            line-height: 1.3;
+        }
+        /* Give tiny captions and metadata enough breathing room after enlargement. */
+        body :is(small, .text-\\[8px\\], .text-\\[9px\\], .text-\\[10px\\], .text-\\[11px\\], .text-xs, .text-2xs) {
+            font-size: max(16px, 1em) !important;
+            line-height: 1.35;
+        }
+</style>
 
     <!-- =====================================================================
          TITLE SCREEN (CLEAN ICONIC ENTRY — MODE SELECT APPEARS ON PLAY)
@@ -1721,7 +1965,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <button id="btn-shop-reroll" class="pixel-btn px-3 py-2.5 bg-amber-400 text-slate-950 text-[10px]">
-                                🔄 REROLL ($<span id="shop-reroll-cost">5</span>)
+                                REROLL ($<span id="shop-reroll-cost">5</span>)
                             </button>
                             <button id="btn-next-blind" class="pixel-btn px-4 py-2.5 bg-emerald-500 text-slate-950 text-[10px]">
                                 NEXT BLIND ▶
@@ -1800,7 +2044,7 @@
     <div id="modal-special-event" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-md w-full p-6 text-center border-amber-400">
             <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400 font-pixel text-[9px] text-amber-300 mb-3">
-                ✨ SPECIAL EVENT TRIGGERED! ✨
+                SPECIAL EVENT TRIGGERED!
             </div>
             <div id="event-modal-icon" class="text-4xl mb-2">☄️</div>
             <h3 id="event-modal-title" class="font-pixel text-sm text-sky-300 mb-2">METEOR SHOWER</h3>
@@ -1815,7 +2059,7 @@
     <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-2xl w-full p-5 border-purple-400 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-pixel text-sm text-purple-300">📊 ROLLATRO STATISTICS</h3>
+                <h3 class="font-pixel text-sm text-purple-300">ROLLATRO STATISTICS</h3>
                 <button id="btn-close-stats" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
             </div>
             <div id="stats-modal-content" class="overflow-y-auto pr-1 flex flex-col gap-4"></div>
@@ -1887,7 +2131,7 @@
                 <!-- Quality of Life (QoL) Individual Toggles -->
                 <div class="bg-slate-900/95 border-2 border-indigo-500/50 rounded-xl p-3.5">
                     <div class="flex items-center justify-between mb-2.5">
-                        <span class="font-pixel text-[10px] text-amber-300">✨ QUALITY OF LIFE (QoL)</span>
+                        <span class="font-pixel text-[10px] text-amber-300">QUALITY OF LIFE (QoL)</span>
                         <span class="text-[10px] text-slate-400">Toggle individually</span>
                     </div>
                     <div id="settings-qol-list" class="space-y-2"></div>
@@ -1903,7 +2147,7 @@
         <div class="modal-box pixel-panel max-w-3xl w-full p-5 border-indigo-400 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-2">
                 <div>
-                    <h3 class="font-pixel text-sm text-indigo-300">🎲 YOUR DICE BAG &amp; FORGE</h3>
+                    <h3 class="font-pixel text-sm text-indigo-300">DICE BAG &amp; FORGE</h3>
                     <p class="text-xs text-slate-300 mt-1">Upgrade any die permanently (+10 Chips &amp; +2 Mult per level). Bank: <strong id="bag-modal-bank" class="text-amber-300">$4</strong></p>
                 </div>
                 <button id="btn-close-bag" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
@@ -1916,7 +2160,7 @@
     <div id="modal-hands" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-xl w-full p-5 border-sky-400 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-pixel text-sm text-sky-300">📜 DICE HAND RANKINGS</h3>
+                <h3 class="font-pixel text-sm text-sky-300">DICE HAND RANKINGS</h3>
                 <button id="btn-close-hands" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
             </div>
             <div id="hands-list" class="flex flex-col gap-2 overflow-y-auto pr-1"></div>
@@ -1933,7 +2177,7 @@
             <p id="inspect-die-upgrade-bonus" class="text-[11px] text-sky-300 mb-4"></p>
             <div class="flex flex-col gap-2">
                 <button id="btn-inspect-upgrade" class="pixel-btn w-full py-2.5 bg-amber-400 text-slate-950 text-[10px]">
-                    ⚒️ UPGRADE ($4)
+                    UPGRADE ($4)
                 </button>
                 <button id="btn-close-inspect" class="pixel-btn w-full py-2.5 bg-slate-700 text-white text-[10px]">GOT IT</button>
             </div>
@@ -1975,7 +2219,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button id="btn-gameover-continue" class="hidden pixel-btn w-full py-3.5 bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 text-xs sm:col-span-2">
-                    ♾️ CONTINUE THIS RUN IN ENDLESS
+                     ∞ CONTINUE THIS RUN IN ENDLESS
                 </button>
                 <button id="btn-gameover-restart" class="pixel-btn w-full py-3.5 bg-emerald-500 text-slate-950 text-xs">
                     ↻ PLAY AGAIN
@@ -2230,7 +2474,23 @@
             { id: 'midas_gauntlet', name: 'Midas Gauntlet', rarity: 'Uncommon', cost: 6, sprite: 'midas_gauntlet', desc: '+3 Chips per $1 in your Bank.', trigger: (ctx) => ctx.bank > 0 ? { chips: ctx.bank * 3, note: `+${ctx.bank * 3} Chips` } : null },
             { id: 'storm_bolt', name: 'Storm Bolt', rarity: 'Common', cost: 5, sprite: 'storm_bolt', desc: '+50 Chips if you have 0 Rerolls remaining.', trigger: (ctx) => ctx.rerollsLeft === 0 ? { chips: 50, note: '+50 Chips' } : null },
             { id: 'prism_echo', name: 'Prism Echo', rarity: 'Uncommon', cost: 6, sprite: 'prism_echo', desc: '+10 Mult if all 5 rolled dice are odd or all even.', trigger: (ctx) => ctx.allSameParity ? { mult: 10, note: '+10 Mult' } : null },
-            { id: 'final_gambit', name: 'Final Gambit', rarity: 'Rare', cost: 8, sprite: 'final_gambit', desc: 'x2.5 Mult on your very last Hand of the round!', trigger: (ctx) => ctx.handsRemainingBeforePlay === 1 ? { xMult: 2.5, note: 'x2.5 Mult!' } : null }
+            { id: 'final_gambit', name: 'Final Gambit', rarity: 'Rare', cost: 8, sprite: 'final_gambit', desc: 'x2.5 Mult on your very last Hand of the round!', maxOwned: 1, trigger: (ctx) => ctx.handsRemainingBeforePlay === 1 ? { xMult: 2.5, note: 'x2.5 Mult!' } : null },
+            { id: 'steady_hand', name: 'Steady Hand', rarity: 'Common', cost: 4, sprite: 'loaded_pair', desc: '+18 Chips when you play a Pair or Two Pair.', maxOwned: 2, trigger: (ctx) => ['One Pair', 'Two Pair'].includes(ctx.handName) ? { chips: 18, note: '+18 Chips' } : null },
+            { id: 'oddity', name: 'Oddity', rarity: 'Common', cost: 4, sprite: 'prism_echo', desc: '+8 Mult when all dice share the same parity.', maxOwned: 2, trigger: (ctx) => ctx.allSameParity ? { mult: 8, note: '+8 Mult' } : null },
+            { id: 'last_coin', name: 'Last Coin', rarity: 'Uncommon', cost: 5, sprite: 'midas_gauntlet', desc: '+25 Chips when your Bank is $3 or less.', maxOwned: 2, trigger: (ctx) => ctx.bank <= 3 ? { chips: 25, note: '+25 Chips' } : null },
+            { id: 'high_roller', name: 'High Roller', rarity: 'Uncommon', cost: 6, sprite: 'storm_bolt', desc: '+12 Mult when you have 1 or fewer Rerolls.', maxOwned: 2, trigger: (ctx) => ctx.rerollsLeft <= 1 ? { mult: 12, note: '+12 Mult' } : null },
+            { id: 'triple_threat', name: 'Triple Threat', rarity: 'Uncommon', cost: 6, sprite: 'blood_chalice', desc: '+30 Chips on Three of a Kind or better.', maxOwned: 1, trigger: (ctx) => ['Three of a Kind', 'Full House', 'Four of a Kind', 'Five of a Kind'].includes(ctx.handName) ? { chips: 30, note: '+30 Chips' } : null },
+            { id: 'tiny_meteor', name: 'Tiny Meteor', rarity: 'Common', cost: 5, sprite: 'cosmic_prism', desc: 'x1.25 Mult on a Straight.', maxOwned: 2, trigger: (ctx) => ctx.handName === 'Straight' ? { xMult: 1.25, note: 'x1.25 Mult' } : null },
+            { id: 'desperate_dice', name: 'Desperate Dice', rarity: 'Rare', cost: 7, sprite: 'final_gambit', desc: 'x1.75 Mult when you have exactly 1 Hand left.', maxOwned: 1, trigger: (ctx) => ctx.handsRemainingBeforePlay === 1 ? { xMult: 1.75, note: 'x1.75 Mult' } : null },
+            { id: 'pair_of_gloves', name: 'Pair of Gloves', rarity: 'Common', cost: 5, sprite: 'jester_cap', desc: '+5 Mult for each Pair in the hand (max +10).', maxOwned: 2, trigger: (ctx) => ctx.hasPair ? { mult: 5, note: '+5 Mult' } : null },
+            { id: 'ember_dice', name: 'Ember Dice', rarity: 'Common', cost: 5, sprite: 'storm_bolt', desc: '+3 Mult for every scoring die (up to +15).', trigger: (ctx) => ({ mult: Math.min(15, ctx.scoringDiceCount * 3), note: `+${Math.min(15, ctx.scoringDiceCount * 3)} EMBER` }) },
+            { id: 'jackpot_bell', name: 'Jackpot Bell', rarity: 'Uncommon', cost: 7, sprite: 'midas_gauntlet', desc: '+$3 and +12 Mult when you roll a Three of a Kind or better.', trigger: (ctx) => ctx.handRank <= 4 ? { mult: 12, cash: 3, note: '+$3 / +12 Mult' } : null },
+            { id: 'lone_wolf', name: 'Lone Wolf', rarity: 'Uncommon', cost: 6, sprite: 'blood_chalice', desc: 'x1.8 Mult when exactly one die scores.', trigger: (ctx) => ctx.scoringDiceCount === 1 ? { xMult: 1.8, note: 'x1.8 LONE WOLF' } : null },
+            { id: 'even_keel', name: 'Even Keel', rarity: 'Common', cost: 5, sprite: 'prism_echo', desc: '+35 Chips if your hand has both odd and even dice.', trigger: (ctx) => !ctx.allSameParity ? { chips: 35, note: '+35 MIXED' } : null },
+            { id: 'redline', name: 'Redline', rarity: 'Rare', cost: 8, sprite: 'final_gambit', desc: 'x2 Mult when your average hand score is 700 or higher.', trigger: (ctx) => ctx.averageHandScore >= 700 ? { xMult: 2, note: 'x2 REDLINE' } : null },
+            { id: 'pocket_change', name: 'Pocket Change', rarity: 'Common', cost: 4, sprite: 'midas_gauntlet', desc: '+$1 for every Pair or better.', trigger: (ctx) => ctx.handRank <= 6 ? { cash: 1, note: '+$1 POCKET CHANGE' } : null },
+            { id: 'glass_cannon', name: 'Glass Cannon', rarity: 'Rare', cost: 8, sprite: 'cosmic_prism', desc: 'x2.2 Mult, but lose $2 whenever it activates.', maxOwned: 1, trigger: () => ({ xMult: 2.2, cash: -2, note: 'x2.2 GLASS CANNON' }) },
+            { id: 'straight_edge', name: 'Straight Edge', rarity: 'Uncommon', cost: 6, sprite: 'loaded_pair', desc: '+45 Chips on a Straight.', trigger: (ctx) => ctx.handName === 'Straight' ? { chips: 45, note: '+45 STRAIGHT' } : null }
         ];
 
         const HAND_DEFINITIONS = [
@@ -2249,7 +2509,12 @@
             { id: 'needle', name: 'The Needle', desc: 'Play only 1 Hand this round! Target is halved.', mult: 1.0 },
             { id: 'mirror', name: 'The Mirror', desc: 'Leftmost equipped Charm is debuffed this round.', mult: 2.0 },
             { id: 'parasite', name: 'The Parasite', desc: 'Lose $2 every time you score a Hand.', mult: 2.0 },
-            { id: 'taxman', name: 'The Iron Wall', desc: 'All dice with face value 1 or 2 are debuffed.', mult: 2.1 }
+            { id: 'taxman', name: 'The Iron Wall', desc: 'All dice with face value 1 or 2 are debuffed.', mult: 2.1 },
+            { id: 'hourglass', name: 'The Hourglass', desc: 'You have only 2 Rerolls, but the target is reduced by 20%.', mult: 1.65 },
+            { id: 'blackout', name: 'The Blackout', desc: 'Every third die in your scoring order is silenced.', mult: 2.05 },
+            { id: 'collector', name: 'The Collector', desc: 'Lose $1 for every scoring die; target is increased by 15%.', mult: 2.2 },
+            { id: 'wild_magic', name: 'Wild Magic', desc: 'Every hand has a 1-in-3 chance to have its Mult halved, or doubled.', mult: 2.0 },
+            { id: 'glass_house', name: 'The Glass House', desc: 'Glass dice cannot shatter, but all other dice score 20% fewer Chips.', mult: 2.15 }
         ];
 
         const SKIP_TAGS = [
@@ -2550,6 +2815,35 @@
             }
         };
 
+        const RUN_STORAGE_KEY = 'rollatro_saved_run_v1';
+        let activeStageName = 'play';
+        let isRestoringRun = false;
+        function saveCurrentRun() {
+            if (isRestoringRun || !state || !state.diceBag || !state.diceBag.length) return;
+            try {
+                localStorage.setItem(RUN_STORAGE_KEY, JSON.stringify({ version: 1, stage: activeStageName, savedAt: Date.now(), state }));
+            } catch (err) { console.warn('Could not save ROLLATRO run:', err); }
+        }
+        function clearSavedRun() {
+            try { localStorage.removeItem(RUN_STORAGE_KEY); } catch (_) {}
+        }
+        function restoreSavedRun() {
+            try {
+                const raw = localStorage.getItem(RUN_STORAGE_KEY);
+                if (!raw) return false;
+                const saved = JSON.parse(raw);
+                if (!saved || saved.version !== 1 || !saved.state || !Array.isArray(saved.state.diceBag)) return false;
+                if (!confirm('A saved ROLLATRO run was found. Continue where you left off?')) return false;
+                isRestoringRun = true;
+                state = { ...state, ...saved.state, isRolling: false, isScoring: false };
+                if (state.anteBoss && state.anteBoss.id) state.anteBoss = BOSS_POOL.find(x => x.id === state.anteBoss.id) || state.anteBoss;
+                if (Array.isArray(state.skipTags)) state.skipTags = state.skipTags.map(t => SKIP_TAGS.find(x => x.id === t.id) || t);
+                activeStageName = ['play', 'shop', 'blind-select'].includes(saved.stage) ? saved.stage : 'play';
+                isRestoringRun = false;
+                return true;
+            } catch (err) { isRestoringRun = false; console.warn('Could not restore ROLLATRO run:', err); return false; }
+        }
+
         let state = {
             gameMode: 'classic',
             chaosEffect: null,
@@ -2565,6 +2859,8 @@
             rerollsLeft: 3,
             bank: 4,
             bestHandScore: 0,
+            scoreHistory: [],
+            averageHandScore: 0,
             runStats: createFreshRunStats(),
             activeEvent: null,
             lastEventRound: -99,
@@ -2739,10 +3035,10 @@
                 stepped: ['#0369a1', '#38bdf8', '#e0f2fe']
             },
             red: {
-                core: 'rgba(255, 228, 230, 0.92)',
-                mid: 'rgba(251, 113, 133, 0.75)',
-                outer: 'rgba(225, 29, 72, 0.38)',
-                stepped: ['#be123c', '#fb7185', '#ffe4e6']
+                core: 'rgba(255, 220, 230, 0.94)',
+                mid: 'rgba(244, 45, 82, 0.82)',
+                outer: 'rgba(153, 12, 43, 0.48)',
+                stepped: ['#65051d', '#d4143c', '#ff9bad']
             },
             gold: {
                 core: 'rgba(254, 249, 195, 0.92)',
@@ -2804,7 +3100,7 @@
         function spawnBackgroundEmbers(count = 4) {
             const w = window.innerWidth;
             const h = window.innerHeight;
-            const emberColors = ['#ffec27', '#ffa300', '#ff5e1a', '#ff004d', '#fff1e8'];
+            const emberColors = ['#7f0822', '#c1123c', '#ed1b3f', '#ff7890', '#ffd0da'];
             for (let i = 0; i < count; i++) {
                 bgEmbers.push({
                     x: Math.random() * w,
@@ -2915,8 +3211,10 @@
         function spawnParticlesAtElement(el, colors = ['#ffec27', '#29adff'], count = 14, speed = 3.6) {
             if (!el) return;
             const { cx, cy } = getViewportCenter(el);
-            for (let i = 0; i < count; i++) {
-                const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.4;
+            const safeCount = Math.max(0, Math.min(48, count));
+            if (activeParticles.length > 900) activeParticles.splice(0, activeParticles.length - 650);
+            for (let i = 0; i < safeCount; i++) {
+                const angle = (Math.PI * 2 * i) / safeCount + (Math.random() - 0.5) * 0.4;
                 const spd = speed * (0.5 + Math.random() * 0.8);
                 activeParticles.push({
                     x: cx,
@@ -2925,7 +3223,8 @@
                     vy: Math.sin(angle) * spd - 1.4,
                     size: 4 + Math.floor(Math.random() * 4),
                     color: colors[i % colors.length],
-                    life: 1.0
+                    life: 1.0,
+                    decay: 0.018 + Math.random() * 0.009
                 });
             }
         }
@@ -3316,6 +3615,8 @@
         }
 
         function startNewRun() {
+            clearSavedRun();
+            activeStageName = 'play';
             state.gameMode = selectedGameMode;
             state.chaosEffect = null;
             state.ante = 1;
@@ -3324,6 +3625,8 @@
             state.bank = 4;
             state.bestHandScore = 0;
             state.runStats = createFreshRunStats();
+            state.scoreHistory = [];
+            state.averageHandScore = 0;
             state.activeEvent = null;
             state.lastEventRound = -99;
             state.activeDebuff = null;
@@ -3344,12 +3647,24 @@
 
             animateSidebarEntrance();
             prepareBlindEntry(true);
+            saveCurrentRun();
+        }
+
+        function getAverageHandScore() {
+            const history = Array.isArray(state.scoreHistory) ? state.scoreHistory : [];
+            return history.length ? history.reduce((sum, n) => sum + Number(n || 0), 0) / history.length : 0;
+        }
+
+        function getAverageDifficultyScale() {
+            // The opening target is never below 700; stronger runs raise later blind targets smoothly.
+            const avg = getAverageHandScore();
+            return Math.min(3.25, 1 + Math.max(0, avg - 700) / 2600);
         }
 
         function getCurrentBlindInfo() {
-            const baseTargets = [300, 450, 650];
+            const baseTargets = [700, 1050, 1400];
             const anteScale = Math.pow(1.65, state.ante - 1);
-            const inflationMult = (state.activeDebuff?.id === 'hyper_inflation' ? 1.25 : 1.0) * (isHighStakesMode() ? (1 + 0.12 * (state.ante - 1)) : 1);
+            const inflationMult = (state.activeDebuff?.id === 'hyper_inflation' ? 1.25 : 1.0) * (isHighStakesMode() ? (1 + 0.12 * (state.ante - 1)) : 1) * getAverageDifficultyScale();
 
             if (state.blindIndex === 0) {
                 return {
@@ -3372,7 +3687,8 @@
                 };
             }
             const boss = state.anteBoss;
-            const rawTarget = baseTargets[2] * anteScale * (boss.mult / 2) * inflationMult;
+            const bossTargetAdjust = boss.id === 'hourglass' ? 0.8 : boss.id === 'collector' ? 1.15 : 1;
+            const rawTarget = baseTargets[2] * anteScale * (boss.mult / 2) * inflationMult * bossTargetAdjust;
             return {
                 type: 'BOSS BLIND',
                 name: boss.name,
@@ -3463,7 +3779,7 @@
                 startingHands = Math.max(1, startingHands - 1);
             }
             state.handsLeft = startingHands;
-            state.rerollsLeft = 3 + state.bonusNextRerolls;
+            state.rerollsLeft = (info.bossId === 'hourglass' ? 2 : 3) + state.bonusNextRerolls;
             state.bonusNextRerolls = 0;
             state.p2Score = 0;
             state.chaosEffect = null;
@@ -3907,6 +4223,11 @@
             for (let step = 0; step < evalResult.scoringIndices.length; step++) {
                 const idx = evalResult.scoringIndices[step];
                 const die = state.activeDice[idx];
+                if (info.bossId === 'blackout' && (step + 1) % 3 === 0) {
+                    spawnFloatingCallout(trayChildren[idx], 'BLACKOUT! SILENCED', '#c084fc');
+                    await sleep(120);
+                    continue;
+                }
                 const el = trayChildren[idx];
                 if (isDieDebuffed(die)) {
                     spawnFloatingCallout(el, 'DEBUFFED', '#94a3b8');
@@ -4030,13 +4351,17 @@
                     handsRemainingBeforePlay,
                     rerollsLeft: state.rerollsLeft,
                     bank: state.bank,
-                    allSameParity: evalResult.allSameParity
+                    allSameParity: evalResult.allSameParity,
+                    scoringDiceCount: evalResult.scoringIndices.length,
+                    handRank: HAND_DEFINITIONS.findIndex(h => h.name === evalResult.handName),
+                    averageHandScore: getAverageHandScore()
                 });
 
                 if (res) {
                     if (res.chips) chips += res.chips;
                     if (res.mult) mult += res.mult;
                     if (res.xMult) mult = Math.round(mult * res.xMult);
+                    if (res.cash) addCash(res.cash);
                     sfx.scoreTick(i + 3);
                     springPop(slotEl, 1.28, 260, -6);
                     spawnParticlesAtElement(slotEl, ['#ffec27', '#29adff', '#ff004d'], 14, 4.2);
@@ -4102,6 +4427,22 @@
                 spawnFloatingCallout(document.getElementById('dice-tray'), 'GLASS SHATTERED!', '#a6e3ff');
             }
 
+            if (info.bossId === 'wild_magic') {
+                if (Math.random() < 1 / 3) {
+                    const doubled = Math.random() < 0.5;
+                    mult = Math.max(1, Math.round(mult * (doubled ? 2 : 0.5)));
+                    spawnFloatingCallout(document.getElementById('mult-box'), doubled ? 'WILD MAGIC x2!' : 'WILD MAGIC x0.5!', '#c084fc');
+                }
+            }
+            if (info.bossId === 'collector') {
+                const tax = evalResult.scoringIndices.length;
+                setBank(state.bank - tax);
+                spawnFloatingCallout(document.getElementById('bank-val'), `COLLECTOR -$${tax}`, '#fbbf24');
+            }
+            if (info.bossId === 'glass_house') {
+                chips = Math.round(chips * 0.8);
+                spawnFloatingCallout(document.getElementById('chips-box'), '-20% GLASS HOUSE', '#a6e3ff');
+            }
             const handTotal = chips * mult;
             if (handTotal > state.bestHandScore) state.bestHandScore = handTotal;
             if (handTotal > state.runStats.bestHand) state.runStats.bestHand = handTotal;
@@ -4113,10 +4454,13 @@
             if (state.ante > careerStats.highestAnte) careerStats.highestAnte = state.ante;
             saveCareerStats();
 
-            if (handTotal >= 1000) {
-                igniteOverdrive(`🔥 ${handTotal.toLocaleString()} 1K+ INFERNO! 🔥`);
-            } else if (handTotal >= 700) {
-                igniteOverdrive(`🔥 ${handTotal.toLocaleString()} BLAZING STREAK! 🔥`);
+            state.scoreHistory = Array.isArray(state.scoreHistory) ? state.scoreHistory : [];
+            state.scoreHistory.push(handTotal);
+            if (state.scoreHistory.length > 40) state.scoreHistory.shift();
+            state.averageHandScore = getAverageHandScore();
+            const fireThreshold = 700; // Never lower the fire activation threshold below 700 average points.
+            if (state.averageHandScore >= fireThreshold) {
+                igniteOverdrive(`🔥 ${Math.round(state.averageHandScore).toLocaleString()} AVG INFERNO! 🔥`);
             } else if (state.overdriveFire) {
                 extinguishOverdrive(true);
             }
@@ -4442,8 +4786,8 @@
         }
 
         function rollShopInventory() {
-            const ownedIds = state.charms.map((c) => c.id);
-            const pool = CHARM_CATALOG.filter((c) => !ownedIds.includes(c.id));
+            const ownedCounts = state.charms.reduce((acc, c) => { const base = CHARM_CATALOG.find(def => c.id === def.id || c.id.startsWith(def.id + '_'))?.id || String(c.id); acc[c.catalogId || base] = (acc[c.catalogId || base] || 0) + 1; return acc; }, {});
+            const pool = CHARM_CATALOG.filter((c) => (ownedCounts[c.id] || 0) < (c.maxOwned || 1));
             const shuffled = [...pool].sort(() => Math.random() - 0.5);
             const editions = ['none', 'none', 'none', 'foil', 'holo', 'polychrome'];
 
@@ -4453,15 +4797,15 @@
                 return { ...c, kind: 'charm', edition: ed, finalCost: c.cost + extraCost, sold: false };
             });
 
-            const randHand = HAND_DEFINITIONS[Math.floor(Math.random() * HAND_DEFINITIONS.length)];
-            state.shopItems.push({
+            const scrollHands = [...HAND_DEFINITIONS].sort(() => Math.random() - 0.5).slice(0, 1);
+            scrollHands.forEach((randHand, index) => state.shopItems.push({
                 kind: 'planet',
                 name: `${randHand.name} Scroll`,
                 handName: randHand.name,
                 desc: `Level up ${randHand.name} (+${randHand.lvlChips} Chips, +${randHand.lvlMult} Mult)`,
-                finalCost: 4,
+                finalCost: 4 + (index === 2 ? 1 : 0),
                 sold: false
-            });
+            }));
 
             const polyKeys = ['d8', 'd12', 'd20'];
             const otherForgedKeys = Object.keys(DICE_MATERIALS).filter((k) => k !== 'standard' && !polyKeys.includes(k));
@@ -4596,6 +4940,7 @@
            11. UI RENDERING & INTERACTIONS
            ========================================================================= */
         function showStage(stageName) {
+            activeStageName = stageName;
             const stages = {
                 play: document.getElementById('stage-play'),
                 'blind-select': document.getElementById('stage-blind-select'),
@@ -4626,6 +4971,7 @@
             renderShopStage();
             updateControlsDisabled();
             syncFireClassesOnUI();
+            saveCurrentRun();
         }
 
         function renderSidebar() {
@@ -4966,18 +5312,18 @@
 
                 card.innerHTML = `
                     <div class="charm-face ${edClass} ${isDebuffed ? 'opacity-45 grayscale' : ''}">
-                        <div class="text-[9px] font-extrabold text-amber-300 text-center leading-tight drop-shadow">${charm.name}</div>
+                        <div class="text-[8px] font-extrabold text-amber-300 text-center leading-tight drop-shadow">${charm.name}</div>
                         <div class="w-11 h-11 rounded-lg bg-slate-950/50 border border-slate-700/70 p-1 flex items-center justify-center">${SPRITES[charm.sprite] || SPRITES.jester_cap}</div>
-                        <div class="text-[8.5px] font-semibold text-slate-200 text-center leading-tight">${isDebuffed ? 'DEBUFFED' : charm.desc}</div>
+                        <div class="text-[7px] font-semibold text-slate-200 text-center leading-tight">${isDebuffed ? 'DEBUFFED' : charm.desc}</div>
                         <span class="charm-rarity-tag ${rarityBadgeClass}">${rarity}</span>
                     </div>
                     <div class="charm-back">
-                        <div class="px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-[7.5px] font-pixel text-amber-300">${charm.edition && charm.edition !== 'none' ? charm.edition.toUpperCase() : rarity.toUpperCase()}</div>
-                        <div class="text-[8px] font-bold text-sky-300 text-center py-2">
+                        <div class="px-2 py-0.5 rounded bg-slate-950/85 border border-slate-700 text-[7px] font-pixel text-amber-300">${charm.edition && charm.edition !== 'none' ? charm.edition.toUpperCase() : rarity.toUpperCase()}</div>
+                        <div class="text-[7px] font-bold text-sky-300 text-center py-2">
                         ✥ DRAG TO REARRANGE
                         </div>
-                        <button class="sell-btn pixel-btn w-full py-2 bg-emerald-500 text-slate-950 text-[8px]">SELL $${sellValue}</button>
-                        <div class="text-[8px] font-bold text-slate-300">Click to flip</div>
+                        <button class="sell-btn pixel-btn w-full py-2 bg-emerald-500 text-slate-950 text-[7px]">SELL $${sellValue}</button>
+                        <div class="text-[7px] font-bold text-slate-300">Click to flip</div>
                     </div>
                 `;
 
@@ -5001,6 +5347,8 @@
                     if (Date.now() < (window.__rollatroCharmSuppressClick || 0)) return;
                     state.flippedCharms[charm.id] = !state.flippedCharms[charm.id];
                     sfx.click();
+                    // Clear the hover-tilt inline transform so the flip class always wins immediately.
+                    card.style.transform = '';
                     card.classList.toggle('is-flipped', state.flippedCharms[charm.id]);
                 });
 
@@ -5012,7 +5360,8 @@
                     card.style.transform = `rotateX(${-ny * 26}deg) rotateY(${nx * 28}deg) scale(1.08)`;
                 });
                 slot.addEventListener('mouseleave', () => {
-                    card.style.transform = state.flippedCharms[charm.id] ? 'rotateY(180deg)' : '';
+                    // The CSS flip class owns the rotation; mouse leave must not be required to complete it.
+                    card.style.transform = '';
                 });
 
                 card.querySelector('.move-left-btn')?.addEventListener('click', (e) => {
@@ -5159,8 +5508,10 @@
                     const card = document.createElement('div');
                     const edClass = item.edition && item.edition !== 'none' ? `edition-${item.edition}` : '';
                     const isCharm = item.kind === 'charm';
+                    const ownedCount = isCharm ? state.charms.filter(c => c.catalogId === item.id || c.id === item.id || c.id.startsWith(item.id + '_')).length : 0;
+                    const isCapped = isCharm && ownedCount >= (item.maxOwned || 1);
                     const isFull = isCharm && state.charms.length >= 5;
-                    const canBuy = !item.sold && state.bank >= item.finalCost && !isFull;
+                    const canBuy = !item.sold && state.bank >= item.finalCost && !isFull && !isCapped;
 
                     card.className = `rounded-xl border-2 border-slate-700 bg-slate-900/90 p-3 flex flex-col justify-between gap-2.5 relative overflow-hidden ${edClass}`;
                     card.innerHTML = `
@@ -5180,7 +5531,7 @@
                             </div>
                         </div>
                         <button class="buy-item-btn pixel-btn w-full py-2 bg-emerald-500 text-slate-950 text-[9px]" ${!canBuy ? 'disabled' : ''}>
-                            ${item.sold ? 'SOLD OUT' : isFull ? 'SLOTS FULL (5/5)' : `BUY ($${item.finalCost})`}
+                            ${item.sold ? 'SOLD OUT' : isCapped ? `LIMIT REACHED (${item.maxOwned || 1})` : isFull ? 'SLOTS FULL (5/5)' : `BUY ($${item.finalCost})`}
                         </button>
                     `;
 
@@ -5192,7 +5543,7 @@
                             subtag: item.sold ? 'SOLD' : `$${item.finalCost}`,
                             title: item.name,
                             desc: edText ? `${item.desc} • ${edText}` : item.desc,
-                            footer: isFull ? 'CHARM RACK FULL (5/5)' : (item.sold ? 'ALREADY PURCHASED' : 'CLICK BUY TO EQUIP')
+                            footer: isCapped ? `JOKER LIMIT REACHED (${item.maxOwned || 1})` : isFull ? 'CHARM RACK FULL (5/5)' : (item.sold ? 'ALREADY PURCHASED' : 'CLICK BUY TO EQUIP')
                         };
                     });
 
@@ -5204,7 +5555,8 @@
                         sfx.coin();
 
                         if (isCharm) {
-                            state.charms.push({ ...item, id: `${item.id}_${Math.random()}` });
+                            if (state.charms.length >= 5 || state.charms.filter(c => c.catalogId === item.id || c.id === item.id || c.id.startsWith(item.id + '_')).length >= (item.maxOwned || 1)) return;
+                            state.charms.push({ ...item, catalogId: item.id, id: `${item.id}_${Math.random()}` });
                             spawnFloatingCallout(card, `EQUIPPED ${item.name.toUpperCase()}!`, '#ffec27');
                         } else {
                             state.handLevels[item.handName] = (state.handLevels[item.handName] || 1) + 1;
@@ -5799,28 +6151,34 @@
 
                         // Keep flames low along the bottom border so center cards & dice stay unobstructed
                         float sideCurve = pow(abs(fuv.x - 0.5) * 2.0, 2.4);
-                        float baseHeight = (0.14 + sideCurve * 0.11) * u_fire;
-                        float tongueHeight = baseHeight * (0.55 + billow * 0.65 + licks * 0.30);
+                        float baseHeight = (0.17 + sideCurve * 0.13) * u_fire;
+                        float tongueHeight = baseHeight * (0.62 + billow * 0.72 + licks * 0.38);
 
                         float verticalFade = 1.0 - smoothstep(0.0, max(0.04, tongueHeight), fuv.y);
                         float flameDensity = clamp(verticalFade * (0.60 + billow * 0.65) - (fuv.y / max(0.05, tongueHeight)) * 0.35, 0.0, 1.0);
-                        float flameAlpha = smoothstep(0.18, 0.52, flameDensity) * u_fire;
+                        float flameAlpha = smoothstep(0.14, 0.48, flameDensity) * u_fire;
 
-                        // Warm, muted hearth-ember palette (softened brightness so it never strains eyes)
-                        vec3 cSmoke   = vec3(0.24, 0.03, 0.05);
-                        vec3 cCrimson = vec3(0.68, 0.10, 0.12);
-                        vec3 cOrange  = vec3(0.85, 0.36, 0.06);
-                        vec3 cGold    = vec3(0.92, 0.68, 0.18);
+                        // Warm orange arena fire: ember-dark roots, vivid orange tongues, golden hot tips.
+                        // This is deliberately separate from the red multiplier-flame palette.
+                        vec3 cSmoke      = vec3(0.035, 0.010, 0.002);
+                        vec3 cEmber      = vec3(0.24, 0.045, 0.004);
+                        vec3 cDeepOrange = vec3(0.72, 0.16, 0.008);
+                        vec3 cHotOrange  = vec3(1.00, 0.38, 0.018);
+                        vec3 cGold       = vec3(1.00, 0.72, 0.16);
+                        vec3 cFlare      = vec3(1.00, 0.91, 0.48);
 
-                        float temp = clamp(flameDensity * 1.15 + (1.0 - fuv.y / max(0.05, baseHeight)) * 0.25, 0.0, 1.0);
-                        vec3 fireCol = mix(cSmoke, cCrimson, smoothstep(0.06, 0.32, temp));
-                        fireCol = mix(fireCol, cOrange, smoothstep(0.32, 0.65, temp));
-                        fireCol = mix(fireCol, cGold, smoothstep(0.65, 0.92, temp));
+                        float temp = clamp(flameDensity * 1.30 + (1.0 - fuv.y / max(0.05, baseHeight)) * 0.22 + licks * 0.10, 0.0, 1.0);
+                        vec3 fireCol = mix(cSmoke, cEmber, smoothstep(0.02, 0.18, temp));
+                        fireCol = mix(fireCol, cDeepOrange, smoothstep(0.16, 0.42, temp));
+                        fireCol = mix(fireCol, cHotOrange, smoothstep(0.40, 0.68, temp));
+                        fireCol = mix(fireCol, cGold, smoothstep(0.66, 0.88, temp));
+                        fireCol = mix(fireCol, cFlare, smoothstep(0.90, 1.0, temp));
 
-                        // Soft warm rim glow along the bottom edge
-                        float ambientHeat = exp(-fuv.y * 6.5) * u_fire;
-                        col += vec3(0.22, 0.07, 0.02) * ambientHeat;
-                        col = mix(col, fireCol, clamp(flameAlpha * 0.58, 0.0, 0.62));
+                        // Brighter layered tongues and a soft orange hearth glow along the bottom edge.
+                        float tongueDetail = smoothstep(0.48, 0.82, licks) * flameAlpha;
+                        float ambientHeat = exp(-fuv.y * 5.8) * u_fire;
+                        col += vec3(0.30, 0.075, 0.006) * ambientHeat;
+                        col = mix(col, fireCol, clamp(flameAlpha * 0.76 + tongueDetail * 0.12, 0.0, 0.86));
                     }
 
                     gl_FragColor = vec4(col, 1.0);
@@ -5858,6 +6216,9 @@
                 bgCanvas.height = window.innerHeight;
                 fxCanvas.width = window.innerWidth;
                 fxCanvas.height = window.innerHeight;
+                fxCtx.setTransform(1, 0, 0, 1, 0, 0);
+                fxCtx.globalAlpha = 1;
+                fxCtx.globalCompositeOperation = 'source-over';
                 gl.viewport(0, 0, bgCanvas.width, bgCanvas.height);
             }
             window.addEventListener('resize', resize);
@@ -5865,7 +6226,8 @@
 
             let lastFrame = performance.now();
             function loop(now) {
-                const dt = now - lastFrame;
+                const dt = Math.min(50, now - lastFrame);
+                const frameScale = Math.max(0.35, Math.min(2.2, dt / 16.667));
                 lastFrame = now;
 
                 const app = document.getElementById('app-container');
@@ -5881,8 +6243,9 @@
                     currentShakeOffset = { x: 0, y: 0 };
                     app.style.transform = '';
                 }
-                const fireScale = SETTINGS.fireLevel === 'off' ? 0.0 : SETTINGS.fireLevel === 'intense' ? 1.35 : 0.75;
-                const targetFire = state.overdriveFire ? fireScale : 0.0;
+                const fireScale = SETTINGS.fireLevel === 'off' ? 0.0 : SETTINGS.fireLevel === 'intense' ? 1.55 : 1.0;
+                const averageFireGate = getAverageHandScore() >= 700;
+                const targetFire = averageFireGate ? fireScale : 0.0;
                 state.fireIntensity += (targetFire - state.fireIntensity) * 0.05;
 
                 // Spawn gentle rising embers during fire streak
@@ -5905,6 +6268,9 @@
                     clearPlatePixelFire();
                 }
 
+                fxCtx.setTransform(1, 0, 0, 1, 0, 0);
+                fxCtx.globalAlpha = 1;
+                fxCtx.globalCompositeOperation = 'source-over';
                 fxCtx.clearRect(0, 0, fxCanvas.width, fxCanvas.height);
 
                 // Draw rising background streak embers across the screen
@@ -5968,23 +6334,28 @@
                     fxCtx.restore();
                 }
 
+                // Stable, time-based particle simulation. Keep coordinates in CSS pixels
+                // (the overlay canvas is sized to the viewport) and clamp large frame gaps.
                 for (let i = activeParticles.length - 1; i >= 0; i--) {
                     const p = activeParticles[i];
-                    p.x += p.vx;
-                    p.y += p.vy;
-                    p.vy += 0.24;
-                    p.life -= 0.032;
-                    if (p.life <= 0) {
+                    p.x += p.vx * frameScale;
+                    p.y += p.vy * frameScale;
+                    p.vx *= Math.pow(0.992, frameScale);
+                    p.vy += 0.105 * frameScale;
+                    p.life -= (p.decay || 0.022) * frameScale;
+                    if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || p.life <= 0 ||
+                        p.x < -40 || p.x > fxCanvas.width + 40 || p.y < -40 || p.y > fxCanvas.height + 40) {
                         activeParticles.splice(i, 1);
                         continue;
                     }
-                    fxCtx.save();
-                    fxCtx.globalAlpha = Math.max(0, p.life);
-                    fxCtx.fillStyle = '#070a10';
-                    fxCtx.fillRect(p.x - p.size / 2 + 1, p.y - p.size / 2 + 1, p.size, p.size);
-                    fxCtx.fillStyle = p.color;
-                    fxCtx.fillRect(p.x - p.size / 2, p.y - p.size / 2, p.size, p.size);
-                    fxCtx.restore();
+                    const alpha = Math.max(0, Math.min(1, p.life));
+                    const size = Math.max(1, p.size * (0.65 + alpha * 0.35));
+                    fxCtx.globalAlpha = alpha;
+                    fxCtx.fillStyle = 'rgba(0,0,0,0.7)';
+                    fxCtx.fillRect(Math.round(p.x - size / 2 + 1), Math.round(p.y - size / 2 + 1), size, size);
+                    fxCtx.fillStyle = p.color || '#ffffff';
+                    fxCtx.fillRect(Math.round(p.x - size / 2), Math.round(p.y - size / 2), size, size);
+                    fxCtx.globalAlpha = 1;
                 }
 
                 requestAnimationFrame(loop);
@@ -5992,13 +6363,12 @@
             requestAnimationFrame(loop);
         }
 
-        function renderPlateFlames(canvas, themeKey, nowSec) {
+        function renderPlateFlames(canvas, themeKey, nowSec, intensity = 1) {
             if (!canvas) return;
 
             const rect = canvas.getBoundingClientRect();
-            const cols = Math.max(12, Math.floor(rect.width / 3));
-            const rows = Math.max(8, Math.floor(rect.height / 3));
-
+            const cols = Math.max(18, Math.floor(rect.width / 2.4));
+            const rows = Math.max(12, Math.floor(rect.height / 2.4));
             if (canvas.width !== cols || canvas.height !== rows) {
                 canvas.width = cols;
                 canvas.height = rows;
@@ -6007,52 +6377,73 @@
             const ctx = canvas.getContext('2d');
             ctx.imageSmoothingEnabled = false;
             ctx.clearRect(0, 0, cols, rows);
-
             const palette = FLAME_THEMES[themeKey] || FLAME_THEMES.blue;
-            const colors = palette.stepped;
+            const isMultFire = themeKey === 'red';
+            const fireStrength = Math.max(0, Math.min(1.5, intensity));
+            const colors = isMultFire
+                ? ['#35030b', '#710819', '#b5122d', '#ed1b3f', '#ff7890']
+                : [palette.stepped[0], palette.stepped[1], palette.stepped[2], '#fff1c2'];
             const t = nowSec;
 
+            // Soft, pixelated glow along the bottom of the plate.
+            const glow = ctx.createLinearGradient(0, rows, 0, rows * 0.28);
+            glow.addColorStop(0, isMultFire
+                ? `rgba(220,24,58,${0.48 * Math.min(1, fireStrength)})`
+                : palette.outer);
+            glow.addColorStop(1, 'rgba(0,0,0,0)');
+            ctx.fillStyle = glow;
+            ctx.fillRect(0, 0, cols, rows);
+
+            // Build an uneven flame silhouette with several independently flickering tongues.
             for (let x = 0; x < cols; x++) {
                 const nx = x / cols;
+                const waveA = Math.sin(nx * 13.5 + t * 7.0);
+                const waveB = Math.sin(nx * 25.0 - t * 9.2 + 1.7);
+                const waveC = Math.cos(nx * 39.0 + t * 11.5);
+                const waveD = Math.sin(nx * 5.8 - t * 4.4);
+                const noise = (waveA * .34 + waveB * .27 + waveC * .17 + waveD * .22);
+                const baseHeight = rows * (.20 + (noise + 1) * .19) * fireStrength;
+                const tongueA = Math.pow(Math.max(0, Math.sin(nx * 18 + t * 5.8)), 5) * rows * .34 * fireStrength;
+                const tongueB = Math.pow(Math.max(0, Math.sin(nx * 31 - t * 7.4 + 2)), 7) * rows * .27 * fireStrength;
+                const height = Math.min(rows * .92, Math.max(2, baseHeight + tongueA + tongueB));
 
-                // Three independently moving flame waves
-                const wave1 = Math.sin(nx * 10.5 + t * 5.2);
-                const wave2 = Math.cos(nx * 17.0 - t * 6.8);
-                const wave3 = Math.sin(nx * 29.0 + t * 9.0);
-
-                // Combine the waves to create irregular flickering
-                const flicker =
-                    (wave1 * 0.45 +
-                     wave2 * 0.35 +
-                     wave3 * 0.20) * 0.5 + 0.5;
-
-                const flameHeight = Math.floor(rows * (0.24 + flicker * 0.46));
-
-                // Draw the flame from the bottom upward
-                for (let h = 0; h < flameHeight; h++) {
+                for (let h = 0; h < Math.ceil(height); h++) {
                     const y = rows - 1 - h;
-                    const ratio = h / Math.max(1, flameHeight);
-
-                    if (ratio < 0.28) {
-                        ctx.fillStyle = colors[2];
-                    } else if (ratio < 0.65) {
-                        ctx.fillStyle = colors[1];
-                    } else {
-                        ctx.fillStyle = colors[0];
-                    }
-
+                    const ratio = h / Math.max(1, height);
+                    if (ratio < .16) ctx.fillStyle = colors[0];
+                    else if (ratio < .39) ctx.fillStyle = colors[1];
+                    else if (ratio < .65) ctx.fillStyle = colors[2];
+                    else if (ratio < .84) ctx.fillStyle = colors[3];
+                    else ctx.fillStyle = colors[4] || colors[3];
+                    ctx.globalAlpha = (.88 + .12 * Math.sin(t * 13 + x * .8)) * Math.min(1, fireStrength);
                     ctx.fillRect(x, y, 1, 1);
                 }
+            }
+            ctx.globalAlpha = 1;
+
+            // Little rising embers make the fire feel alive without obscuring the score.
+            if (isMultFire) {
+                for (let i = 0; i < Math.max(3, Math.floor(cols / 10)); i++) {
+                    const phase = (t * (1.15 + i * .09) + i * .371) % 1;
+                    const x = Math.floor((Math.sin(i * 19.17) * .5 + .5) * (cols - 1));
+                    const y = Math.floor(rows - phase * rows * .88);
+                    ctx.globalAlpha = (1 - phase) * .52 * Math.min(1, fireStrength);
+                    ctx.fillStyle = i % 3 === 0 ? '#ff9bad' : '#ed1b3f';
+                    ctx.fillRect(x, y, 1, 2);
+                }
+                ctx.globalAlpha = 1;
             }
         }
 
         function renderPlatePixelFire(t, intensity) {
-            renderPlateFlames(document.getElementById('chips-fire-canvas'), 'blue', t);
-            renderPlateFlames(document.getElementById('mult-fire-canvas'), 'red', t + 1.4);
+            // The fire-level setting controls both plate flames and background fire.
+            // Keep the particle/shockwave overlay on its own system so it is unaffected.
+            renderPlateFlames(document.getElementById('chips-fire-canvas'), 'blue', t, intensity);
+            renderPlateFlames(document.getElementById('mult-fire-canvas'), 'red', t + 1.4, intensity);
 
             document.querySelectorAll('#app-container .btn-fire-canvas').forEach((canvas, idx) => {
                 const theme = canvas.dataset.fireTheme || 'blue';
-                renderPlateFlames(canvas, theme, t + 0.55 * (idx + 1));
+                renderPlateFlames(canvas, theme, t + 0.55 * (idx + 1), intensity);
             });
         }
 
@@ -6496,7 +6887,10 @@
                     e.preventDefault();
                     sfx.click();
                     openBagModal();
-                } else if (e.key === 'Enter' || e.key === ' ') {
+                } else if (e.key === ' ' || e.code === 'Space') {
+                    e.preventDefault();
+                    if (!e.repeat) executeScoreHand();
+                } else if (e.key === 'Enter') {
                     if (document.activeElement?.tagName === 'BUTTON') return;
                     e.preventDefault();
                     executeScoreHand();
@@ -6677,8 +7071,12 @@
             rafId = requestAnimationFrame(frame);
         }
 
+        window.addEventListener('beforeunload', saveCurrentRun);
+        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveCurrentRun(); });
+
         window.onload = function () {
             loadSavedSettings();
+            const restoredRun = restoreSavedRun();
 
             const mini = document.getElementById('sidebar-mini-die');
             renderDieFaceVisual(mini, 6, 6);
@@ -6696,10 +7094,14 @@
             initPhysicsDiceToy();
             initTitleHeroDie();
             bindAllEvents();
-            setSelectedGameMode('classic');
+            setSelectedGameMode(restoredRun ? state.gameMode : 'classic');
             ensureAllButtonsHaveFireCanvases();
             if (window.updatePhysicsDiceVisibility) window.updatePhysicsDiceVisibility();
-            playBalatroDiceIntro();
+            if (restoredRun) {
+                showStage(activeStageName);
+                if (activeStageName === 'blind-select') renderBlindSelectStage();
+                renderAll();
+            } else { playBalatroDiceIntro(); }
         };
     </script>
 </body>
