@@ -802,6 +802,31 @@
             color: #ffffff;
             transform: rotateY(180deg);
         }
+        /* Readable charm typography: slightly larger, with wrapping kept inside each card. */
+        .charm-face > div:first-child {
+            font-size: 10px !important;
+            line-height: 1.08 !important;
+            width: 100%;
+            overflow-wrap: anywhere;
+            flex: 0 0 auto;
+        }
+        .charm-face > div:nth-child(3) {
+            font-size: 9px !important;
+            line-height: 1.08 !important;
+            width: 100%;
+            overflow-wrap: anywhere;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 4;
+            line-clamp: 4;
+            overflow: hidden;
+        }
+        .charm-face .charm-rarity-tag {
+            font-size: 8.5px !important;
+            line-height: 1 !important;
+        }
+        .charm-back > div { font-size: 9px !important; line-height: 1.12 !important; }
+        .charm-back .sell-btn { font-size: 9px !important; }
         .charm-rarity-tag {
             font-family: 'M6X11', monospace;
             font-size: 7.8px;
@@ -1930,11 +1955,11 @@
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <button id="btn-score-hand" class="pixel-btn overflow-hidden py-4 px-4 bg-gradient-to-b from-sky-300 via-sky-400 to-sky-600 text-slate-950 text-xs sm:text-sm tracking-wide">
                             <canvas class="btn-fire-canvas" data-fire-theme="blue"></canvas>
-                            <span>SCORE HAND<span class="kbd-badge hidden sm:inline-block">ENTER</span></span>
+                            <span>⚡ SCORE HAND<span class="kbd-badge hidden sm:inline-block">ENTER</span></span>
                         </button>
                         <button id="btn-reroll" class="pixel-btn overflow-hidden py-4 px-4 bg-gradient-to-b from-rose-400 via-rose-500 to-rose-700 text-white text-xs sm:text-sm tracking-wide">
                             <canvas class="btn-fire-canvas" data-fire-theme="red"></canvas>
-                            <span>REROLL (<span id="reroll-btn-count">3</span>)<span class="kbd-badge hidden sm:inline-block">R</span></span>
+                            <span>🎲 REROLL (<span id="reroll-btn-count">3</span>)<span class="kbd-badge hidden sm:inline-block">R</span></span>
                         </button>
                     </div>
                 </section>
@@ -1965,7 +1990,7 @@
                         </div>
                         <div class="flex items-center gap-2">
                             <button id="btn-shop-reroll" class="pixel-btn px-3 py-2.5 bg-amber-400 text-slate-950 text-[10px]">
-                                REROLL ($<span id="shop-reroll-cost">5</span>)
+                                🔄 REROLL ($<span id="shop-reroll-cost">5</span>)
                             </button>
                             <button id="btn-next-blind" class="pixel-btn px-4 py-2.5 bg-emerald-500 text-slate-950 text-[10px]">
                                 NEXT BLIND ▶
@@ -2044,7 +2069,7 @@
     <div id="modal-special-event" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-md w-full p-6 text-center border-amber-400">
             <div class="inline-block px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400 font-pixel text-[9px] text-amber-300 mb-3">
-                SPECIAL EVENT TRIGGERED!
+                ✨ SPECIAL EVENT TRIGGERED! ✨
             </div>
             <div id="event-modal-icon" class="text-4xl mb-2">☄️</div>
             <h3 id="event-modal-title" class="font-pixel text-sm text-sky-300 mb-2">METEOR SHOWER</h3>
@@ -2059,7 +2084,7 @@
     <div id="modal-stats" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-2xl w-full p-5 border-purple-400 max-h-[88vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-pixel text-sm text-purple-300">ROLLATRO STATISTICS</h3>
+                <h3 class="font-pixel text-sm text-purple-300">📊 ROLLATRO STATISTICS</h3>
                 <button id="btn-close-stats" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
             </div>
             <div id="stats-modal-content" class="overflow-y-auto pr-1 flex flex-col gap-4"></div>
@@ -2131,7 +2156,7 @@
                 <!-- Quality of Life (QoL) Individual Toggles -->
                 <div class="bg-slate-900/95 border-2 border-indigo-500/50 rounded-xl p-3.5">
                     <div class="flex items-center justify-between mb-2.5">
-                        <span class="font-pixel text-[10px] text-amber-300">QUALITY OF LIFE (QoL)</span>
+                        <span class="font-pixel text-[10px] text-amber-300">✨ QUALITY OF LIFE (QoL)</span>
                         <span class="text-[10px] text-slate-400">Toggle individually</span>
                     </div>
                     <div id="settings-qol-list" class="space-y-2"></div>
@@ -2147,7 +2172,7 @@
         <div class="modal-box pixel-panel max-w-3xl w-full p-5 border-indigo-400 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-2">
                 <div>
-                    <h3 class="font-pixel text-sm text-indigo-300">DICE BAG &amp; FORGE</h3>
+                    <h3 class="font-pixel text-sm text-indigo-300">🎲 YOUR DICE BAG &amp; FORGE</h3>
                     <p class="text-xs text-slate-300 mt-1">Upgrade any die permanently (+10 Chips &amp; +2 Mult per level). Bank: <strong id="bag-modal-bank" class="text-amber-300">$4</strong></p>
                 </div>
                 <button id="btn-close-bag" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
@@ -2160,7 +2185,7 @@
     <div id="modal-hands" class="hidden fixed inset-0 z-50 bg-black/75 flex items-center justify-center p-4">
         <div class="modal-box pixel-panel max-w-xl w-full p-5 border-sky-400 max-h-[85vh] flex flex-col">
             <div class="flex items-center justify-between mb-3">
-                <h3 class="font-pixel text-sm text-sky-300">DICE HAND RANKINGS</h3>
+                <h3 class="font-pixel text-sm text-sky-300">📜 DICE HAND RANKINGS</h3>
                 <button id="btn-close-hands" class="pixel-btn px-3 py-1.5 bg-rose-600 text-white text-[10px]">X</button>
             </div>
             <div id="hands-list" class="flex flex-col gap-2 overflow-y-auto pr-1"></div>
@@ -2177,7 +2202,7 @@
             <p id="inspect-die-upgrade-bonus" class="text-[11px] text-sky-300 mb-4"></p>
             <div class="flex flex-col gap-2">
                 <button id="btn-inspect-upgrade" class="pixel-btn w-full py-2.5 bg-amber-400 text-slate-950 text-[10px]">
-                    UPGRADE ($4)
+                    ⚒️ UPGRADE ($4)
                 </button>
                 <button id="btn-close-inspect" class="pixel-btn w-full py-2.5 bg-slate-700 text-white text-[10px]">GOT IT</button>
             </div>
@@ -2219,7 +2244,7 @@
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 <button id="btn-gameover-continue" class="hidden pixel-btn w-full py-3.5 bg-gradient-to-b from-emerald-400 to-emerald-600 text-slate-950 text-xs sm:col-span-2">
-                     ∞ CONTINUE THIS RUN IN ENDLESS
+                    ♾️ CONTINUE THIS RUN IN ENDLESS
                 </button>
                 <button id="btn-gameover-restart" class="pixel-btn w-full py-3.5 bg-emerald-500 text-slate-950 text-xs">
                     ↻ PLAY AGAIN
@@ -2815,34 +2840,6 @@
             }
         };
 
-        const RUN_STORAGE_KEY = 'rollatro_saved_run_v1';
-        let activeStageName = 'play';
-        let isRestoringRun = false;
-        function saveCurrentRun() {
-            if (isRestoringRun || !state || !state.diceBag || !state.diceBag.length) return;
-            try {
-                localStorage.setItem(RUN_STORAGE_KEY, JSON.stringify({ version: 1, stage: activeStageName, savedAt: Date.now(), state }));
-            } catch (err) { console.warn('Could not save ROLLATRO run:', err); }
-        }
-        function clearSavedRun() {
-            try { localStorage.removeItem(RUN_STORAGE_KEY); } catch (_) {}
-        }
-        function restoreSavedRun() {
-            try {
-                const raw = localStorage.getItem(RUN_STORAGE_KEY);
-                if (!raw) return false;
-                const saved = JSON.parse(raw);
-                if (!saved || saved.version !== 1 || !saved.state || !Array.isArray(saved.state.diceBag)) return false;
-                if (!confirm('A saved ROLLATRO run was found. Continue where you left off?')) return false;
-                isRestoringRun = true;
-                state = { ...state, ...saved.state, isRolling: false, isScoring: false };
-                if (state.anteBoss && state.anteBoss.id) state.anteBoss = BOSS_POOL.find(x => x.id === state.anteBoss.id) || state.anteBoss;
-                if (Array.isArray(state.skipTags)) state.skipTags = state.skipTags.map(t => SKIP_TAGS.find(x => x.id === t.id) || t);
-                activeStageName = ['play', 'shop', 'blind-select'].includes(saved.stage) ? saved.stage : 'play';
-                isRestoringRun = false;
-                return true;
-            } catch (err) { isRestoringRun = false; console.warn('Could not restore ROLLATRO run:', err); return false; }
-        }
 
         let state = {
             gameMode: 'classic',
@@ -3212,7 +3209,8 @@
             if (!el) return;
             const { cx, cy } = getViewportCenter(el);
             const safeCount = Math.max(0, Math.min(48, count));
-            if (activeParticles.length > 900) activeParticles.splice(0, activeParticles.length - 650);
+            // Hard cap prevents bursts from overwhelming the overlay or starving animation frames.
+            if (activeParticles.length > 520) activeParticles.splice(0, activeParticles.length - 360);
             for (let i = 0; i < safeCount; i++) {
                 const angle = (Math.PI * 2 * i) / safeCount + (Math.random() - 0.5) * 0.4;
                 const spd = speed * (0.5 + Math.random() * 0.8);
@@ -3221,10 +3219,10 @@
                     y: cy,
                     vx: Math.cos(angle) * spd,
                     vy: Math.sin(angle) * spd - 1.4,
-                    size: 4 + Math.floor(Math.random() * 4),
+                    size: 3 + Math.random() * 3.5,
                     color: colors[i % colors.length],
                     life: 1.0,
-                    decay: 0.018 + Math.random() * 0.009
+                    decay: 0.014 + Math.random() * 0.006
                 });
             }
         }
@@ -3615,8 +3613,6 @@
         }
 
         function startNewRun() {
-            clearSavedRun();
-            activeStageName = 'play';
             state.gameMode = selectedGameMode;
             state.chaosEffect = null;
             state.ante = 1;
@@ -3647,7 +3643,6 @@
 
             animateSidebarEntrance();
             prepareBlindEntry(true);
-            saveCurrentRun();
         }
 
         function getAverageHandScore() {
@@ -4940,7 +4935,6 @@
            11. UI RENDERING & INTERACTIONS
            ========================================================================= */
         function showStage(stageName) {
-            activeStageName = stageName;
             const stages = {
                 play: document.getElementById('stage-play'),
                 'blind-select': document.getElementById('stage-blind-select'),
@@ -4971,7 +4965,6 @@
             renderShopStage();
             updateControlsDisabled();
             syncFireClassesOnUI();
-            saveCurrentRun();
         }
 
         function renderSidebar() {
@@ -6226,8 +6219,10 @@
 
             let lastFrame = performance.now();
             function loop(now) {
-                const dt = Math.min(50, now - lastFrame);
-                const frameScale = Math.max(0.35, Math.min(2.2, dt / 16.667));
+                // Use elapsed time (rather than assuming a fixed refresh rate) so particles
+                // move consistently at 30/60/120+ FPS. Clamp stalls to avoid teleporting.
+                const dt = Math.max(0, Math.min(40, now - lastFrame));
+                const frameScale = Math.min(2.4, dt / 16.667);
                 lastFrame = now;
 
                 const app = document.getElementById('app-container');
@@ -6245,7 +6240,7 @@
                 }
                 const fireScale = SETTINGS.fireLevel === 'off' ? 0.0 : SETTINGS.fireLevel === 'intense' ? 1.55 : 1.0;
                 const averageFireGate = getAverageHandScore() >= 700;
-                const targetFire = averageFireGate ? fireScale : 0.0;
+                const targetFire = state.overdriveFire && averageFireGate ? fireScale : 0.0;
                 state.fireIntensity += (targetFire - state.fireIntensity) * 0.05;
 
                 // Spawn gentle rising embers during fire streak
@@ -6334,29 +6329,40 @@
                     fxCtx.restore();
                 }
 
-                // Stable, time-based particle simulation. Keep coordinates in CSS pixels
-                // (the overlay canvas is sized to the viewport) and clamp large frame gaps.
+                // Robust particle simulation and rendering. All positions are CSS pixels,
+                // matching the canvas dimensions set in resize(). Each particle owns its
+                // drawing state so alpha/compositing from other effects cannot leak into it.
                 for (let i = activeParticles.length - 1; i >= 0; i--) {
                     const p = activeParticles[i];
+                    if (!p || !Number.isFinite(p.x) || !Number.isFinite(p.y) ||
+                        !Number.isFinite(p.vx) || !Number.isFinite(p.vy)) {
+                        activeParticles.splice(i, 1);
+                        continue;
+                    }
                     p.x += p.vx * frameScale;
                     p.y += p.vy * frameScale;
-                    p.vx *= Math.pow(0.992, frameScale);
-                    p.vy += 0.105 * frameScale;
-                    p.life -= (p.decay || 0.022) * frameScale;
-                    if (!Number.isFinite(p.x) || !Number.isFinite(p.y) || p.life <= 0 ||
-                        p.x < -40 || p.x > fxCanvas.width + 40 || p.y < -40 || p.y > fxCanvas.height + 40) {
+                    p.vx *= Math.pow(0.985, frameScale);
+                    p.vy += 0.085 * frameScale;
+                    p.life -= (Number.isFinite(p.decay) ? p.decay : 0.018) * frameScale;
+                    if (p.life <= 0 || p.x < -32 || p.x > fxCanvas.width + 32 ||
+                        p.y < -32 || p.y > fxCanvas.height + 32) {
                         activeParticles.splice(i, 1);
                         continue;
                     }
                     const alpha = Math.max(0, Math.min(1, p.life));
-                    const size = Math.max(1, p.size * (0.65 + alpha * 0.35));
+                    const size = Math.max(1.5, (Number(p.size) || 3) * (0.55 + alpha * 0.45));
+                    fxCtx.save();
+                    fxCtx.globalCompositeOperation = 'lighter';
                     fxCtx.globalAlpha = alpha;
-                    fxCtx.fillStyle = 'rgba(0,0,0,0.7)';
-                    fxCtx.fillRect(Math.round(p.x - size / 2 + 1), Math.round(p.y - size / 2 + 1), size, size);
                     fxCtx.fillStyle = p.color || '#ffffff';
-                    fxCtx.fillRect(Math.round(p.x - size / 2), Math.round(p.y - size / 2), size, size);
-                    fxCtx.globalAlpha = 1;
+                    fxCtx.shadowColor = p.color || '#ffffff';
+                    fxCtx.shadowBlur = Math.max(2, size * 1.6);
+                    fxCtx.fillRect(p.x - size / 2, p.y - size / 2, size, size);
+                    fxCtx.restore();
                 }
+                // Explicitly restore a clean state for the next frame/effect.
+                fxCtx.globalAlpha = 1;
+                fxCtx.globalCompositeOperation = 'source-over';
 
                 requestAnimationFrame(loop);
             }
@@ -7071,13 +7077,8 @@
             rafId = requestAnimationFrame(frame);
         }
 
-        window.addEventListener('beforeunload', saveCurrentRun);
-        document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveCurrentRun(); });
-
         window.onload = function () {
             loadSavedSettings();
-            const restoredRun = restoreSavedRun();
-
             const mini = document.getElementById('sidebar-mini-die');
             renderDieFaceVisual(mini, 6, 6);
             document.getElementById('arcane-cup-sprite').innerHTML = SPRITES.arcane_cup;
@@ -7094,14 +7095,10 @@
             initPhysicsDiceToy();
             initTitleHeroDie();
             bindAllEvents();
-            setSelectedGameMode(restoredRun ? state.gameMode : 'classic');
+            setSelectedGameMode('classic');
             ensureAllButtonsHaveFireCanvases();
             if (window.updatePhysicsDiceVisibility) window.updatePhysicsDiceVisibility();
-            if (restoredRun) {
-                showStage(activeStageName);
-                if (activeStageName === 'blind-select') renderBlindSelectStage();
-                renderAll();
-            } else { playBalatroDiceIntro(); }
+            playBalatroDiceIntro();
         };
     </script>
 </body>
